@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "mics-out.name" . }}-drizzle
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "mics-out.labels" . | nindent 4 }}
+    component: drizzle
+  {{- with .Values.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "mics-out.selectorLabels" . | nindent 6 }}
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      {{- with .Values.annotations }}
+      annotations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      labels:
+        {{- include "mics-out.labels" . | nindent 8 }}
+        component: drizzle
+    spec:
+      containers:
+        - name: {{ .Chart.Name }}-drizzle
+          image: "{{ .Values.drizzle.image.repository }}:{{ .Values.drizzle.image.tag }}"
+          imagePullPolicy: {{ .Values.drizzle.image.pullPolicy }}
+          ports:
+            - name: {{ .Values.drizzle.name }}
+              containerPort: {{ .Values.drizzle.targetPort }}
+              protocol: TCP
+          volumeMounts:
+            {{- if .Values.drizzle.persistence.enabled }}
+            - name: {{ include "mics-out.name" . }}-drizzle-storage
+              mountPath: /app
+            {{- end }}
+            {{- if .Values.app.persistence.enabled }}
+            - name: {{ include "mics-out.name" . }}-storage
+              mountPath: /db
+            {{- end }}
+      volumes:
+        - name: {{ include "mics-out.name" . }}-drizzle-storage
+          persistentVolumeClaim:
+            claimName: {{ include "mics-out.name" . }}-drizzle-storage
+        - name: {{ include "mics-out.name" . }}-storage
+          persistentVolumeClaim:
+            claimName: {{ include "mics-out.name" . }}-storage

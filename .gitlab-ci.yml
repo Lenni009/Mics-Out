@@ -38,7 +38,6 @@ oxlint:
 sonarqube:
   stage: lint
   tags:
-    - fdit
   image:
     name: sonarsource/sonar-scanner-cli:11
     entrypoint:
@@ -92,5 +91,5 @@ test-build:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   needs: []
 
-# include:
-#   - local: 'charts/ci-build-deploy.yml'
+include:
+  - local: 'charts/ci-build-deploy.yml'
