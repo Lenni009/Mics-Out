@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "mics-out.name" . }}-app
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "mics-out.labels" . | nindent 4 }}
+    component: app
+  {{- with .Values.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "mics-out.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      {{- with .Values.annotations }}
+      annotations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      labels:
+        {{- include "mics-out.labels" . | nindent 8 }}
+        component: app
+    spec:
+      securityContext:
+        fsGroup: 1000
+        runAsUser: 1000
+        runAsGroup: 1000
+      containers:
+        - name: {{ .Chart.Name }}-app
+          image: "{{ .Values.app.image.repository }}:{{ .Values.app.image.tag | default .Chart.AppVersion }}"
+          env:
+            - name: DB_MIGRATIONS_FOLDER
+              value: {{ .Values.app.env.dbMigrationsFolder }}
+            - name: DB_FILE_NAME
+              value: {{ .Values.app.env.dbFileName }}
+
+          imagePullPolicy: {{ .Values.app.image.pullPolicy }}
+          ports:
+            - name: {{ .Values.app.name }}
+              containerPort: {{ .Values.app.targetPort }}
+              protocol: TCP
+          volumeMounts:
+            {{- if .Values.app.persistence.enabled }}
+            - name: {{ include "mics-out.name" . }}-storage
+              mountPath: /db
+            {{- end }}
+      volumes:
+        {{- if .Values.app.persistence.enabled }}
+        - name: {{ include "mics-out.name" . }}-storage
+          persistentVolumeClaim:
+            claimName: {{ include "mics-out.name" . }}-storage
+        {{- end }}
