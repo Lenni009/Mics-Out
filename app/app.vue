@@ -5,9 +5,7 @@ const isInfoPage = computed(() => route.meta.isInfoPage);
 </script>
 
 <template>
-  <header>
-    <p>Mic's Out</p>
-  </header>
+  <PageHeader />
   <NuxtPage />
   <template v-if="!isInfoPage">
     <hr />
