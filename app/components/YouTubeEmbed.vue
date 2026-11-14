@@ -19,7 +19,7 @@ const ytObjSchema = z.object({
 });
 
 const { data: jsonData } = await useFetch(`https://www.youtube.com/oembed?url=https://youtu.be/${id.value}`);
-const title = computed(() => (ytObjSchema.validate(jsonData.value) ? jsonData.value.title : ''));
+const title = computed(() => ytObjSchema.safeParse(jsonData.value).data?.title ?? '');
 </script>
 
 <template>
