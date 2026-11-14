@@ -1,7 +1,7 @@
 <template>
   <div class="hero text-center">
     <h2 class="title">Mic's Out</h2>
-    <p class="subheader">Die letzte Show</p>
+    <p>Die letzte Show</p>
   </div>
 </template>
 
@@ -20,9 +20,6 @@
 
   .title {
     font-size: large;
-  }
-
-  .subheader {
   }
 }
 </style>
