@@ -17,14 +17,10 @@
     </div>
 
     <div class="header-right">
-      <a
-        class="ticket-button"
-        href=""
-        target="_blank"
-      >
-        <span>Tickets sichern</span>
-        <Icon name="material-symbols:arrow-outward" />
-      </a>
+      <TicketButton
+        background-color="var(--primary-color)"
+        color="var(--light-color)"
+      />
     </div>
   </header>
 </template>
@@ -51,8 +47,7 @@
   }
 }
 
-.title-link,
-.ticket-button {
+.title-link {
   text-decoration: none;
 
   .main-title {
@@ -66,14 +61,5 @@
 .header-right {
   display: flex;
   align-items: center;
-}
-
-.ticket-button {
-  padding: 1rem;
-  background-color: var(--primary-color);
-  color: var(--light-color);
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
 }
 </style>
