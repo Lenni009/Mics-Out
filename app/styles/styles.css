@@ -1,7 +1,26 @@
+:root {
+  --primary-color: #9f2d2c;
+  --accent-color: #f1c80c;
+  --dark-color: #373634;
+  --light-color: #eddcc8;
+  --secondary-color: #6d5342;
+}
+
+@font-face {
+  font-family: 'Metal Lord';
+  src: url('../assets/metal-lord.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
 .m-0 {
   margin: 0;
 }
 
 .text-center {
   text-align: center;
+}
+
+.metal-font {
+  font-family: 'Metal Lord', sans-serif;
 }
