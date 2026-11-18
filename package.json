@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",
+    "@nuxt/icon": "^2.6.3",
     "@vueuse/core": "^15.0.0",
     "@vueuse/nuxt": "^15.0.0",
     "drizzle-kit": "^0.31.11",

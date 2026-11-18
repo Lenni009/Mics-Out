@@ -4,6 +4,10 @@
   --dark-color: #373634;
   --light-color: #eddcc8;
   --secondary-color: #6d5342;
+
+  --light-color-hover: color-mix(in srgb, var(--light-color), black 10%);
+
+  --page-margin: 5rem;
 }
 
 @font-face {
@@ -21,6 +25,13 @@
   font-display: swap;
 }
 
+body {
+  font-family: Outfit, sans-serif;
+  color: var(--dark-color);
+  background-color: var(--light-color);
+}
+
+body,
 .m-0 {
   margin: 0;
 }
@@ -31,8 +42,4 @@
 
 .metal-font {
   font-family: 'Metal Lord', sans-serif;
-}
-
-.outfit-font {
-  font-family: Outfit, sans-serif;
 }

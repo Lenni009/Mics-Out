@@ -1,6 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  modules: ['@vueuse/nuxt'],
+  modules: ['@vueuse/nuxt', '@nuxt/icon/module'],
   css: ['@/styles/styles.css'],
   typescript: {
     typeCheck: process.env.NODE_ENV === 'production',
