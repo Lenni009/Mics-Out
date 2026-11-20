@@ -11,4 +11,12 @@ export default defineNuxtConfig({
   routeRules: {
     '/_db': { redirect: `https://${process.env.PROJECT_DRIZZLE_URL_PROD}` },
   },
+
+  app: {
+    head: {
+      htmlAttrs: {
+        lang: 'de',
+      },
+    },
+  },
 });
