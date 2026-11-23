@@ -1,7 +1,9 @@
 <template>
-  <section>
-    <h2>Unsere Sponsoren</h2>
-    <p>Vielen Dank für eure Unterstützung unseres studentischen Projektes.</p>
+  <section class="sponsors">
+    <div class="text-center">
+      <h2 class="sponsors-heading m-0">Unsere Sponsoren</h2>
+      <p class="sponsors-subheading">Vielen Dank für eure Unterstützung unseres studentischen Projektes.</p>
+    </div>
     <div class="sponsor-list">
       <article>
         <h3>Sponsor 01</h3>
@@ -22,3 +24,20 @@
     </div>
   </section>
 </template>
+
+<style scoped>
+.sponsors-heading {
+  font-weight: var(--heading-weight);
+  font-size: 3rem;
+}
+
+.sponsors-subheading {
+  font-size: 1.5rem;
+}
+
+.sponsor-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+</style>
