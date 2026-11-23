@@ -28,6 +28,7 @@
 
   .description-heading {
     font-size: 3rem;
+    font-weight: var(--heading-weight);
     color: var(--primary-color);
   }
 }

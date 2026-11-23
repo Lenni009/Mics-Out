@@ -12,6 +12,8 @@
   --page-margin: 5rem;
 
   --transition-duration: 0.3s;
+
+  --heading-weight: 700;
 }
 
 @font-face {
