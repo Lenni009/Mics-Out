@@ -6,8 +6,12 @@
   --secondary-color: #6d5342;
 
   --light-color-hover: color-mix(in srgb, var(--light-color), black 10%);
+  --primary-color-hover: color-mix(in srgb, var(--primary-color), black 15%);
+  --accent-color-hover: color-mix(in srgb, var(--accent-color), black 10%);
 
   --page-margin: 5rem;
+
+  --transition-duration: 0.3s;
 }
 
 @font-face {
