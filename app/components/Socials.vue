@@ -1,10 +1,10 @@
 <template>
   <section class="socials">
-    <div class="left">
-      <h2>Die Show geht im Feed weiter</h2>
+    <div class="socials-left">
+      <h2 class="socials-heading">Die Show geht im Feed weiter</h2>
       <p>Auf unseren Socials bekommt ihr Backstage-Einblicke, Vorstellungen der Charaktere und mehr zu sehen.</p>
     </div>
-    <div class="right">
+    <div class="socials-right">
       <article>
         <img
           src=""
@@ -42,5 +42,24 @@
 <style scoped>
 .socials {
   background-color: var(--primary-color);
+  color: var(--light-color);
+  display: flex;
+  gap: 1rem;
+}
+
+.socials-heading {
+  font-size: 2rem;
+  font-weight: var(--heading-weight);
+}
+
+.socials-left {
+  flex: .5;
+}
+
+.socials-right {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
 </style>
