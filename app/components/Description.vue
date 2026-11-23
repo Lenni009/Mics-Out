@@ -4,7 +4,7 @@
       <h2 class="description-heading">Hinter den Kulissen</h2>
     </div>
     <div class="description-right">
-      <p class="sub-heading">Es wird die letzte Show!</p>
+      <p class="description-subheading">Es wird die letzte Show!</p>
       <p>
         Euch erwartet ein interaktiver Krimi mit einer einzigartigen Story und zielführenden Rätseln. Überführt mit uns
         den Täter online oder im Theater der Jungen Welt und werdet Teil von Mic's Out!
@@ -37,7 +37,7 @@
   font-weight: 550;
   flex: 1;
 
-  .sub-heading {
+  .description-subheading {
     font-size: 1.5rem;
   }
 
