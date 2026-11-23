@@ -1,27 +1,32 @@
 <template>
-  <div class="event-details-wrapper striped">
-    <div class="event-details container">
-      <p>21. Januar 2027</p>
-      <p>20 Uhr</p>
-      <p>Theater der Jungen Welt & Online</p>
+  <section class="event-details-section striped">
+    <div class="event-details-wrapper container">
+      <div class="event-details">
+        <p>21. Januar 2027</p>
+        <p>20 Uhr</p>
+        <p>Theater der Jungen Welt & Online</p>
+      </div>
     </div>
-  </div>
+  </section>
 </template>
 
 <style scoped>
-.event-details-wrapper {
+.event-details-section {
   display: flex;
   align-items: center;
   justify-content: center;
   height: 5rem;
 
-  .event-details {
-    display: flex;
-    justify-content: space-between;
-    background-color: var(--accent-color);
-    padding-inline: 2rem;
+  .event-details-wrapper {
     width: 100%;
-    font-weight: bold;
+
+    .event-details {
+      display: flex;
+      justify-content: space-between;
+      background-color: var(--accent-color);
+      padding-inline: 2rem;
+      font-weight: bold;
+    }
   }
 }
 

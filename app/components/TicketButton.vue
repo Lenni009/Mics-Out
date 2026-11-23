@@ -2,18 +2,21 @@
 defineProps<{
   color: string;
   backgroundColor: string;
+  hoverColor: string;
+  hoverBackground: string;
 }>();
 </script>
 
 <template>
-  <a
+  <NuxtLink
     class="ticket-button"
-    href=""
     target="_blank"
+    to="https://example.com"
+    external
   >
-    <span>Tickets sichern</span>
+    <span>Tickets</span>
     <Icon name="material-symbols:arrow-outward" />
-  </a>
+  </NuxtLink>
 </template>
 
 <style scoped>
@@ -26,5 +29,13 @@ defineProps<{
   display: flex;
   align-items: center;
   gap: 0.25rem;
+  transition:
+    color var(--transition-duration),
+    background-color var(--transition-duration);
+
+  &:hover {
+    background-color: v-bind(hoverBackground);
+    color: v-bind(hoverColor);
+  }
 }
 </style>

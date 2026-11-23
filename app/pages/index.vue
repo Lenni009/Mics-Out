@@ -3,6 +3,7 @@
     <PageHero />
     <EventDetails />
     <Description />
-    <Tickets />
+    <Socials />
+    <Sponsors />
   </main>
 </template>

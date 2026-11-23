@@ -1,18 +1,56 @@
 <template>
-  <div>
+  <section class="description container">
     <div class="description-left">
-      <p>01/lorem ipsum</p>
-      <p>lorem ipsum dolor sit amet</p>
+      <h2 class="description-heading">Hinter den Kulissen</h2>
     </div>
     <div class="description-right">
-      <p>lorem ipsum dolor sit amet.</p>
+      <p class="description-subheading">Es wird die letzte Show!</p>
       <p>
-        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quam dolorem repellendus doloribus atque tempore
-        laborum quod vero nostrum voluptas provident minus delectus fuga odio aliquid molestiae explicabo culpa,
-        adipisci facere.
+        Euch erwartet ein interaktiver Krimi mit einer einzigartigen Story und zielführenden Rätseln. Überführt mit uns
+        den Täter online oder im Theater der Jungen Welt und werdet Teil von Mic's Out!
       </p>
-      <hr />
-      <p>lorem ipsum dolor sit amet, consectetur adipisicing elit</p>
+      <div class="separator-wrapper">
+        <hr class="separator" />
+      </div>
+      <p class="credit">Produziert von Studierenden der HTWK Leipzig</p>
     </div>
-  </div>
+  </section>
 </template>
+
+<style scoped>
+.description {
+  display: flex;
+  gap: 1rem;
+}
+
+.description-left {
+  flex: 0.75;
+
+  .description-heading {
+    font-size: 3rem;
+    font-weight: var(--heading-weight);
+    color: var(--primary-color);
+  }
+}
+
+.description-right {
+  font-weight: 550;
+  flex: 1;
+
+  .description-subheading {
+    font-size: 1.5rem;
+  }
+
+  .separator-wrapper {
+    width: 25%;
+
+    .separator {
+      color: var(--primary-color);
+    }
+  }
+
+  .credit {
+    font-size: 0.85rem;
+  }
+}
+</style>
