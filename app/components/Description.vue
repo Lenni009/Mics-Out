@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <section>
     <div class="description-left">
       <p>01/lorem ipsum</p>
       <p>lorem ipsum dolor sit amet</p>
@@ -14,5 +14,5 @@
       <hr />
       <p>lorem ipsum dolor sit amet, consectetur adipisicing elit</p>
     </div>
-  </div>
+  </section>
 </template>

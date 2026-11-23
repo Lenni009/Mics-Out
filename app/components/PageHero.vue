@@ -1,8 +1,8 @@
 <template>
-  <div class="hero text-center">
+  <section class="hero text-center">
     <h2 class="title">Mic's Out</h2>
     <p>Die letzte Show</p>
-  </div>
+  </section>
 </template>
 
 <style scoped>

@@ -1,11 +1,11 @@
 <template>
-  <div class="event-details-wrapper striped">
+  <section class="event-details-wrapper striped">
     <div class="event-details container">
       <p>21. Januar 2027</p>
       <p>20 Uhr</p>
       <p>Theater der Jungen Welt & Online</p>
     </div>
-  </div>
+  </section>
 </template>
 
 <style scoped>
