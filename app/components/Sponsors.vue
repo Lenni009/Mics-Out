@@ -5,22 +5,22 @@
       <p class="sponsors-subheading">Vielen Dank für eure Unterstützung unseres studentischen Projektes.</p>
     </div>
     <div class="sponsor-list">
-      <article>
-        <h3>Sponsor 01</h3>
-        <p>Theater der Jungen Welt</p>
-      </article>
-      <article>
-        <h3>Sponsor 02</h3>
-        <p>Fakultät Informatik und Medien der HTWK Leipzig</p>
-      </article>
-      <article>
-        <h3>Sponsor 03</h3>
-        <p>Platz für Logo & Namen</p>
-      </article>
-      <article>
-        <h3>Sponsor 04</h3>
-        <p>Platz für Logo & Namen</p>
-      </article>
+      <SponsorCard
+        name="Sponsor 01"
+        text="Theater der Jungen Welt"
+      />
+      <SponsorCard
+        name="Sponsor 02"
+        text="Fakultät Informatik und Medien der HTWK Leipzig"
+      />
+      <SponsorCard
+        name="Sponsor 03"
+        text="Platz für Logo & Namen"
+      />
+      <SponsorCard
+        name="Sponsor 04"
+        text="Platz für Logo & Namen"
+      />
     </div>
   </section>
 </template>
@@ -39,5 +39,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
+  justify-content: center;
 }
 </style>
