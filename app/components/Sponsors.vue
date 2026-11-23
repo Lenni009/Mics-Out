@@ -1,5 +1,5 @@
 <template>
-  <section class="sponsors">
+  <section class="sponsors container">
     <div class="text-center">
       <h2 class="sponsors-heading m-0">Unsere Sponsoren</h2>
       <p class="sponsors-subheading">Vielen Dank für eure Unterstützung unseres studentischen Projektes.</p>

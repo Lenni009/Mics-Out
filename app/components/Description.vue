@@ -1,5 +1,5 @@
 <template>
-  <section class="description">
+  <section class="description container">
     <div class="description-left">
       <h2 class="description-heading">Hinter den Kulissen</h2>
     </div>

@@ -38,6 +38,10 @@
   display: flex;
 }
 
+.header-right {
+  gap: 0.5rem;
+}
+
 .nav-links > * {
   color: var(--dark-color);
   text-decoration: none;
