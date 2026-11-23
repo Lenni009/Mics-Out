@@ -1,18 +1,16 @@
 <template>
   <section>
     <div class="description-left">
-      <p>01/lorem ipsum</p>
-      <p>lorem ipsum dolor sit amet</p>
+      <h2>Hinter den Kulissen</h2>
     </div>
     <div class="description-right">
-      <p>lorem ipsum dolor sit amet.</p>
+      <p>Es wird die letzte Show!</p>
       <p>
-        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quam dolorem repellendus doloribus atque tempore
-        laborum quod vero nostrum voluptas provident minus delectus fuga odio aliquid molestiae explicabo culpa,
-        adipisci facere.
+        Euch erwartet ein interaktiver Krimi mit einer einzigartigen Story und zielführenden Rätseln. Überführt mit uns
+        den Täter online oder im Theater der Jungen Welt und werdet Teil von Mic's Out.
       </p>
       <hr />
-      <p>lorem ipsum dolor sit amet, consectetur adipisicing elit</p>
+      <p>Produziert von Studierenden der HTWK Leipzig</p>
     </div>
   </section>
 </template>
