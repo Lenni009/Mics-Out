@@ -8,14 +8,15 @@ defineProps<{
 </script>
 
 <template>
-  <a
+  <NuxtLink
     class="ticket-button"
-    href=""
     target="_blank"
+    to="https://example.com"
+    external
   >
     <span>Tickets</span>
     <Icon name="material-symbols:arrow-outward" />
-  </a>
+  </NuxtLink>
 </template>
 
 <style scoped>

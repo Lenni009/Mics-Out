@@ -11,10 +11,9 @@
 
     <div class="header-right">
       <div class="nav-links">
-        <a href="">Die Show</a>
-        <a href="">So funktioniert's</a>
-        <a href="">Dabei sein</a>
-        <a href="">Über uns</a>
+        <NuxtLink to="/">Home</NuxtLink>
+        <NuxtLink to="/stream">Stream</NuxtLink>
+        <NuxtLink to="/about">Über uns</NuxtLink>
       </div>
       <TicketButton
         background-color="var(--primary-color)"
@@ -51,6 +50,10 @@
   &:hover {
     background-color: var(--light-color-hover);
   }
+}
+
+.router-link-active {
+  text-decoration: underline solid var(--primary-color) 2px;
 }
 
 .title-link {
