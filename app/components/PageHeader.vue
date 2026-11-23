@@ -9,17 +9,18 @@
       </NuxtLink>
     </div>
 
-    <div class="header-center">
-      <a href="">Die Show</a>
-      <a href="">So funktioniert's</a>
-      <a href="">Dabei sein</a>
-      <a href="">Über uns</a>
-    </div>
-
     <div class="header-right">
+      <div class="nav-links">
+        <a href="">Die Show</a>
+        <a href="">So funktioniert's</a>
+        <a href="">Dabei sein</a>
+        <a href="">Über uns</a>
+      </div>
       <TicketButton
         background-color="var(--primary-color)"
         color="var(--light-color)"
+        hover-background="var(--primary-color-hover)"
+        hover-color="var(--light-color)"
       />
     </div>
   </header>
@@ -32,18 +33,19 @@
   padding-block: 1rem;
 }
 
-.header-center {
+.header-right,
+.nav-links {
   display: flex;
+}
 
-  & > * {
-    color: black;
-    text-decoration: none;
-    padding: 1rem;
-    transition: background-color 0.3s;
+.nav-links > * {
+  color: var(--dark-color);
+  text-decoration: none;
+  padding: 1rem;
+  transition: background-color var(--transition-duration);
 
-    &:hover {
-      background-color: var(--light-color-hover);
-    }
+  &:hover {
+    background-color: var(--light-color-hover);
   }
 }
 
@@ -57,7 +59,6 @@
 }
 
 .header-left,
-.header-center,
 .header-right {
   display: flex;
   align-items: center;
