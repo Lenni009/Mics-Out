@@ -5,36 +5,39 @@
       <p>Auf unseren Socials bekommt ihr Backstage-Einblicke, Vorstellungen der Charaktere und mehr zu sehen.</p>
     </div>
     <div class="socials-right">
-      <article>
-        <img
-          src=""
-          alt=""
+      <div class="social-posts">
+        <SocialPost
+          heading="Backstage"
+          description="Beitrag einsetzen"
+          :img="{ src: '', alt: '' }"
         />
-        <h3>Backstage</h3>
-        <p>Beitrag einsetzen</p>
-      </article>
-      <article>
-        <img
-          src=""
-          alt=""
+        <SocialPost
+          heading="Show-Momente"
+          description="Beitrag einsetzen"
+          :img="{ src: '', alt: '' }"
         />
-        <h3>Show-Momente</h3>
-        <p>Beitrag einsetzen</p>
-      </article>
-      <article>
-        <div>
-          <a href="https://youtube.com">
-            <Icon name="bi:youtube" />
-            <span>YouTube</span>
-          </a>
-          <a href="https://youtube.com">
-            <Icon name="bi:instagram" />
-            <span>Instagram</span>
-          </a>
-        </div>
-        <p>Unsere Socials</p>
-        <p>Folgt uns und bleibt dran</p>
-      </article>
+        <SocialPost
+          heading="Unsere Socials"
+          description="Folgt uns und bleibt dran"
+        >
+          <div class="socials-list">
+            <a href="https://youtube.com">
+              <Icon
+                class="icon"
+                name="bi:youtube"
+              />
+              <span>YouTube</span>
+            </a>
+            <a href="https://youtube.com">
+              <Icon
+                class="icon"
+                name="bi:instagram"
+              />
+              <span>Instagram</span>
+            </a>
+          </div>
+        </SocialPost>
+      </div>
     </div>
   </section>
 </template>
@@ -53,13 +56,36 @@
 }
 
 .socials-left {
-  flex: .5;
+  flex: 0.5;
 }
 
 .socials-right {
   flex: 1;
+  align-self: center;
+
+  .social-posts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+  }
+}
+
+.socials-list {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 1rem;
+
+  & > * {
+    text-decoration: none;
+    color: var(--dark-color);
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+
+    .icon {
+      color: var(--primary-color);
+    }
+  }
 }
 </style>
