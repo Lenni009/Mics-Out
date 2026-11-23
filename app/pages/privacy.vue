@@ -11,35 +11,24 @@ definePageMeta({
     <section>
       <p>
         Diese Datenschutzerklärung informiert Sie über die Art, den Umfang und den Zweck der Erhebung und Verwendung
-        personenbezogener Daten der Pages App. Die App verarbeitet nur die zum Betrieb notwendigen und sichtbaren Daten.
-        Es werden keinerlei analytische Daten erhoben. Das Hosting erfolgt über die Server des Fachschaftsrats
-        Informatik & Medien der HTWK Leipzig.
+        personenbezogener Daten der Mic's Out Webseite. Die Webseite verarbeitet nur die zum Betrieb notwendigen und
+        sichtbaren Daten. Es werden keinerlei analytische Daten erhoben. Das Hosting erfolgt über die Server des
+        Fachschaftsrats Informatik & Medien der HTWK Leipzig.
       </p>
     </section>
 
     <section>
       <h3>Erhebung und Speicherung personenbezogener Daten sowie Art und Zweck von deren Verwendung</h3>
 
-      <h4>Nutzung der App</h4>
+      <h4>Nutzung der Webseite</h4>
 
-      <p>Folgende personenbezogenen Daten werden gespeichert:</p>
-      <ul>
-        <li>Nutzername (Login Kürzel)</li>
-        <li>Alle hochgeladenen Dateien</li>
-      </ul>
-
-      <p>Der Login erfolgt über den Keycloak Server der HTWK über das OpenID Connect Protokoll.</p>
-      <p>Der Server der App speichert das Login Kürzel der Person, um sie später wieder zuordnen zu können.</p>
-      <p>
-        Die gespeicherten Daten sind ausschließlich innerhalb der App einsehbar und werden nicht mit Dritten geteilt. Es
-        werden keine analytischen Daten erhoben.
-      </p>
+      <p>Es werden keine personenbezogenen Daten durch die Webseite gespeichert.</p>
 
       <h4>Hosting</h4>
 
       <p>
         Diese App wird von den Servern des Fachschaftsrats Informatik & Medien der HTWK Leipzig gehostet. Es werden
-        bestimmte technische Daten (z. B. IP-Adressen) zur Bereitstellung und Absicherung der App verarbeitet.
+        bestimmte technische Daten (z. B. IP-Adressen) zur Bereitstellung und Absicherung der Webseite verarbeitet.
       </p>
 
       <h4>Ihre Rechte</h4>
@@ -67,8 +56,8 @@ definePageMeta({
 
       <p>
         Wir behalten uns vor, diese Datenschutzerklärung anzupassen, damit sie stets den aktuellen rechtlichen
-        Anforderungen entspricht oder um Änderungen der Pages App in der Datenschutzerklärung umzusetzen. Für Ihren
-        erneuten Besuch gilt dann die neue Datenschutzerklärung.
+        Anforderungen entspricht oder um Änderungen der Mic's Out Webseite in der Datenschutzerklärung umzusetzen. Für
+        Ihren erneuten Besuch gilt dann die neue Datenschutzerklärung.
       </p>
     </section>
   </main>

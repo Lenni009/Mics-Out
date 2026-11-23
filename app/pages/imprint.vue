@@ -27,18 +27,9 @@ definePageMeta({
           Email: <a href="mailto:lennart.yaguboglu@stud.htwk-leipzig.de">lennart.yaguboglu@stud.htwk-leipzig.de</a>
         </li>
         <li>
-          Discord:
-          <a
-            href="https://discord.gg/Z3gcuy7ZB5"
-            rel="noopener"
-            target="_blank"
-            >HTWK Software Discord Server (Lenni)</a
-          >
-        </li>
-        <li>
           GitLab:
           <a
-            href="https://gitlab.dit.htwk-leipzig.de/htwk-software/pages"
+            href="https://gitlab.dit.htwk-leipzig.de/studioproduktion-ii-2026-27/mics-out-website"
             rel="noopener"
             target="_blank"
             >GitLab Repository</a
@@ -51,13 +42,8 @@ definePageMeta({
       <h3>Haftungsausschluss</h3>
 
       <p>
-        Die Funktionen der Pages App wurden mit größter Sorgfalt getestet. Es können dennoch Bugs und Fehler auftreten.
-        Diese können an die oben angegebenen Kontaktdaten gemeldet werden.
-      </p>
-      <p>Der Fachschaftsrat Informatik & Medien ist nicht für die von Nutzenden gehosteten Seiten verantwortlich.</p>
-      <p>
-        Es besteht kein Rechtsanspruch auf das Hosting. Seiten können jederzeit durch den Fachschaftsrat Informatik &
-        Medien gelöscht werden.
+        Die Funktionen der Mic's Out Webseite wurden mit größter Sorgfalt getestet. Es können dennoch Bugs und Fehler
+        auftreten. Diese können an die oben angegebenen Kontaktdaten gemeldet werden.
       </p>
     </section>
   </main>
