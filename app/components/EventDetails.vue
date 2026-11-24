@@ -1,10 +1,10 @@
 <template>
   <section class="event-details-section striped">
     <div class="event-details-wrapper container">
-      <div class="event-details">
+      <div class="event-details text-center">
         <p>21. Januar 2027</p>
         <p>20 Uhr</p>
-        <p>Theater der Jungen Welt & Online</p>
+        <p>Theater der Jungen Welt & <NuxtLink to="/stream">Online</NuxtLink></p>
       </div>
     </div>
   </section>
@@ -15,10 +15,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 5rem;
 
   .event-details-wrapper {
     width: 100%;
+    padding-block: 1rem;
 
     .event-details {
       display: flex;
@@ -26,6 +26,8 @@
       background-color: var(--accent-color);
       padding-inline: 2rem;
       font-weight: bold;
+      gap: 0.5rem;
+      flex-wrap: wrap;
     }
   }
 }

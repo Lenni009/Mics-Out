@@ -10,7 +10,7 @@
   --accent-color-hover: color-mix(in srgb, var(--accent-color), black 10%);
 
   --page-margin-inline: 2rem;
-  --page-margin-block: 2rem;
+  --page-margin-block: 3rem;
 
   --transition-duration: 0.3s;
 
