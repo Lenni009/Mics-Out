@@ -1,10 +1,10 @@
 <template>
   <section class="description container">
     <div class="description-left">
-      <h2 class="description-heading">Hinter den Kulissen</h2>
+      <h2 class="description-heading m-0">Hinter den Kulissen</h2>
     </div>
     <div class="description-right">
-      <p class="description-subheading">Es wird die letzte Show!</p>
+      <p class="description-subheading m-0">Es wird die letzte Show!</p>
       <p>
         Euch erwartet ein interaktiver Krimi mit einer einzigartigen Story und zielführenden Rätseln. Überführt mit uns
         den Täter online oder im Theater der Jungen Welt und werdet Teil von Mic's Out!
@@ -12,7 +12,7 @@
       <div class="separator-wrapper">
         <hr class="separator" />
       </div>
-      <p class="credit">Produziert von Studierenden der HTWK Leipzig</p>
+      <p class="credit m-0">Produziert von Studierenden der HTWK Leipzig</p>
     </div>
   </section>
 </template>
