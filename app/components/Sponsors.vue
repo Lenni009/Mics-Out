@@ -33,6 +33,7 @@
 
 .sponsors-subheading {
   font-size: 1.5rem;
+  margin-block: 0.5rem 3rem;
 }
 
 .sponsor-list {
