@@ -54,6 +54,7 @@
 
 .router-link-active {
   text-decoration: underline solid var(--primary-color) 2px;
+  text-underline-offset: 0.25rem;
 }
 
 .title-link {
