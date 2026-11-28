@@ -76,6 +76,7 @@
 
     & > * {
       flex: 1;
+      align-self: auto;
     }
   }
 }
