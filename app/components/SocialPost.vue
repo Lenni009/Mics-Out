@@ -29,12 +29,8 @@ defineProps<{
 
 <style scoped>
 .social-post {
-  background-color: var(--light-color);
-  color: var(--dark-color);
-  flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 0.5rem;
   gap: 0.25rem;
 
   .content {
