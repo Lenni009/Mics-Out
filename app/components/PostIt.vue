@@ -5,7 +5,9 @@
         <div class="tape"></div>
       </div>
     </div>
-    <slot></slot>
+    <div class="post-it-content">
+      <slot></slot>
+    </div>
   </div>
 </template>
 
@@ -16,6 +18,10 @@
   color: var(--dark-color);
   padding: 1rem;
   align-self: flex-start;
+}
+
+.post-it-content {
+  position: relative;
 }
 
 .tape-container {
