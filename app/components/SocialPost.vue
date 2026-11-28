@@ -10,19 +10,21 @@ defineProps<{
 </script>
 
 <template>
-  <article class="social-post">
-    <div class="content">
-      <slot>
-        <img
-          v-if="img"
-          :alt="img.alt"
-          :src="img.src"
-        />
-      </slot>
-    </div>
-    <h3 class="m-0">{{ heading }}</h3>
-    <p class="m-0">{{ description }}</p>
-  </article>
+  <PostIt>
+    <article class="social-post">
+      <div class="content">
+        <slot>
+          <img
+            v-if="img"
+            :alt="img.alt"
+            :src="img.src"
+          />
+        </slot>
+      </div>
+      <h3 class="m-0">{{ heading }}</h3>
+      <p class="m-0">{{ description }}</p>
+    </article>
+  </PostIt>
 </template>
 
 <style scoped>
