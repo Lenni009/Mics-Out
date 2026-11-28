@@ -16,10 +16,7 @@
           title="YouTube Live Chat"
         ></iframe>
       </div>
-      <div class="interaction">
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Omnis, porro mollitia. Odio nemo officia iste nihil,
-        non unde, eveniet ullam, cum doloribus placeat quo praesentium sapiente. Hic cupiditate officiis modi?
-      </div>
+      <Interaction />
     </PostIt>
   </div>
 </template>
