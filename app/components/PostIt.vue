@@ -1,17 +1,26 @@
 <template>
-  <div class="wrapper">
-    <div class="tape-wrapper">
-      <div class="tape"></div>
+  <div class="post-it-wrapper">
+    <div class="tape-container">
+      <div class="tape-wrapper">
+        <div class="tape"></div>
+      </div>
     </div>
     <slot></slot>
   </div>
 </template>
 
 <style scoped>
-.wrapper {
+.post-it-wrapper {
+  position: relative;
   background-color: var(--light-color);
   color: var(--dark-color);
   padding: 1rem;
+  align-self: flex-start;
+}
+
+.tape-container {
+  position: absolute;
+  inset: 0;
   container-type: inline-size;
 
   .tape-wrapper {
@@ -26,9 +35,10 @@
       width: 120px;
       background-color: var(--accent-color);
       position: relative;
-      top: -1.5rem;
+      top: -0.5rem;
       rotate: -1deg;
       opacity: 0.9;
+      margin-inline: 1.5rem;
     }
   }
 }
