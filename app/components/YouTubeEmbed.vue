@@ -36,7 +36,6 @@ const title = computed(() => ytObjSchema.safeParse(jsonData.value).data?.title ?
 <style scoped>
 .youtube,
 .youtube iframe {
-  margin-block-start: 1rem;
   width: 100%;
   aspect-ratio: 16/9;
   border: none;
