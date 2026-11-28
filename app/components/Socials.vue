@@ -73,6 +73,10 @@
     flex-wrap: wrap;
     gap: 1rem;
     justify-content: center;
+
+    & > * {
+      flex: 1;
+    }
   }
 }
 
