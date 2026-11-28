@@ -10,6 +10,7 @@
 <style scoped>
 .wrapper {
   background-color: var(--light-color);
+  color: var(--dark-color);
   padding: 1rem;
   container-type: inline-size;
 
@@ -27,6 +28,7 @@
       position: relative;
       top: -1.5rem;
       rotate: -1deg;
+      opacity: 0.9;
     }
   }
 }
