@@ -27,6 +27,7 @@ export default defineNuxtConfig({
       ],
       meta: [
         { name: 'apple-mobile-web-app-title', content: "Mic's Out" },
+        { property: 'og:image', content: '/web-app-manifest-512x512.png' },
         {
           name: 'description',
           content:
