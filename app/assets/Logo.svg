@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 226.25 163.03">
+  <defs>
+    <style>
+      .cls-1 {
+        filter: url(#drop-shadow-1);
+        mix-blend-mode: multiply;
+      }
+
+      .cls-2 {
+        fill: #a22420;
+      }
+
+      .cls-3 {
+        isolation: isolate;
+      }
+    </style>
+    <filter id="drop-shadow-1" x="-.2" y="-.02" width="227.04" height="163.68" filterUnits="userSpaceOnUse">
+      <feOffset dx=".85" dy=".85"/>
+      <feGaussianBlur result="blur" stdDeviation=".28"/>
+      <feFlood flood-color="#1d1d1b" flood-opacity=".4"/>
+      <feComposite in2="blur" operator="in"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g class="cls-3">
+    <g id="Ebene_1" data-name="Ebene 1">
+      <g class="cls-1">
+        <path class="cls-2" d="M68.07,16.49L52.8.04l-1.8-.04-11.76,13.24L27.61,0H0s10.53,13.32,10.53,13.32v56.96s17.08,0,17.08,0V26.08s11.64,12.79,11.64,12.79l11.74-12.81v49.62s4.89,6.84,4.89,6.84l-31.15,43.59,14.67,17.6h51.26s7.92-9.52,7.92-9.52v-17.48l-30.53-42.61V16.49ZM43.05,126.11l21.98-30.76,21.98,30.76h-43.97Z"/>
+        <polygon class="cls-2" points="92.94 87.94 92.94 0 75.87 0 75.87 70.28 88.49 87.94 92.94 87.94"/>
+        <polygon class="cls-2" points="119.29 17.57 152.95 17.57 152.95 0 110.79 0 97 16.79 136.61 74.02 136.61 87.9 136.61 87.9 136.6 111.12 116.04 124.42 116.03 73.98 96.64 73.98 96.64 87.94 102.31 87.94 102.31 134.19 111.67 144.58 136.6 127.26 136.61 143.71 150.33 143.71 150.33 87.93 164.52 87.94 164.52 143.72 189.19 161.8 189.18 144.01 178.24 135.73 178.24 87.93 198.89 87.93 208.78 73.98 159.6 73.98 119.29 17.57"/>
+        <polygon class="cls-2" points="199.84 17.59 220.16 17.57 220.16 0 184.92 0 176.34 15.4 203.77 52.7 178.31 52.71 167.47 70.28 168.48 70.28 211.49 70.28 225 51.22 199.84 17.59"/>
+        <polygon class="cls-2" points="175.44 0 158.78 0 158.78 22.62 162.82 22.62 175.44 0"/>
+      </g>
+    </g>
+  </g>
+</svg>

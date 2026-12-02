@@ -1,11 +1,17 @@
+<script setup lang="ts">
+import logo from '~/assets/Logo.svg?no-inline';
+</script>
+
 <template>
   <header class="header container">
     <div class="header-left">
-      <NuxtLink
-        class="title-link"
-        href="/"
-      >
-        <h1 class="main-title m-0">Mic's Out</h1>
+      <NuxtLink href="/">
+        <img
+          :src="logo"
+          alt="Mic's Out Logo"
+          aria-label="Mic's Out"
+          class="main-title"
+        />
       </NuxtLink>
     </div>
 
@@ -57,13 +63,8 @@
   text-underline-offset: 0.25rem;
 }
 
-.title-link {
-  text-decoration: none;
-
-  .main-title {
-    font-size: 1rem;
-    color: var(--primary-color);
-  }
+.main-title {
+  width: 65px;
 }
 
 .header-left,
