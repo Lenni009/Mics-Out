@@ -8,6 +8,7 @@
     <Socials />
     <Partners />
   </main>
+  <hr />
 </template>
 
 <style scoped>
