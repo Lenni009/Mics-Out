@@ -1,20 +1,6 @@
-<script setup lang="ts">
-withDefaults(
-  defineProps<{
-    tape?: boolean;
-  }>(),
-  {
-    tape: true,
-  },
-);
-</script>
-
 <template>
-  <div class="post-it-wrapper">
-    <div
-      v-if="tape"
-      class="tape-container"
-    >
+  <Card>
+    <div class="tape-container">
       <div class="tape-wrapper">
         <div class="tape"></div>
       </div>
@@ -22,18 +8,10 @@ withDefaults(
     <div class="post-it-content">
       <slot></slot>
     </div>
-  </div>
+  </Card>
 </template>
 
 <style scoped>
-.post-it-wrapper {
-  position: relative;
-  background-color: var(--light-color);
-  color: var(--dark-color);
-  padding: 1rem;
-  align-self: flex-start;
-}
-
 .post-it-content {
   position: relative;
 }
