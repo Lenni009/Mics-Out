@@ -6,12 +6,18 @@ import logo from '~/assets/Logo.svg?no-inline';
   <header class="header container">
     <div class="header-left">
       <NuxtLink href="/">
-        <img
-          :src="logo"
-          alt="Mic's Out Logo"
+        <h1
           aria-label="Mic's Out"
-          class="main-title"
-        />
+          class="m-0 heading-wrapper"
+          id="main-heading"
+        >
+          <img
+            :src="logo"
+            alt="Mic's Out Logo"
+            aria-labelledby="main-heading"
+            class="main-title"
+          />
+        </h1>
       </NuxtLink>
     </div>
 
@@ -19,6 +25,7 @@ import logo from '~/assets/Logo.svg?no-inline';
       <div class="nav-links">
         <NuxtLink to="/">Home</NuxtLink>
         <NuxtLink to="/stream">Stream</NuxtLink>
+        <NuxtLink to="/story">Story</NuxtLink>
         <NuxtLink to="/about">Über uns</NuxtLink>
       </div>
       <TicketButton
@@ -63,8 +70,12 @@ import logo from '~/assets/Logo.svg?no-inline';
   text-underline-offset: 0.25rem;
 }
 
-.main-title {
-  width: 65px;
+.heading-wrapper {
+  display: flex;
+
+  .main-title {
+    width: 65px;
+  }
 }
 
 .header-left,

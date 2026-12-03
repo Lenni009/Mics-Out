@@ -1,5 +1,5 @@
 <template>
-  <div class="post-it-wrapper">
+  <Card>
     <div class="tape-container">
       <div class="tape-wrapper">
         <div class="tape"></div>
@@ -8,18 +8,10 @@
     <div class="post-it-content">
       <slot></slot>
     </div>
-  </div>
+  </Card>
 </template>
 
 <style scoped>
-.post-it-wrapper {
-  position: relative;
-  background-color: var(--light-color);
-  color: var(--dark-color);
-  padding: 1rem;
-  align-self: flex-start;
-}
-
 .post-it-content {
   position: relative;
 }
