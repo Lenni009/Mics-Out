@@ -1,6 +1,20 @@
+<script setup lang="ts">
+withDefaults(
+  defineProps<{
+    tape?: boolean;
+  }>(),
+  {
+    tape: true,
+  },
+);
+</script>
+
 <template>
   <div class="post-it-wrapper">
-    <div class="tape-container">
+    <div
+      v-if="tape"
+      class="tape-container"
+    >
       <div class="tape-wrapper">
         <div class="tape"></div>
       </div>
