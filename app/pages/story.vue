@@ -1,27 +1,24 @@
 <template>
-  <main class="container story-wrapper">
-    <PostIt>
-      <h2 class="m-0">Die Story</h2>
-    </PostIt>
-    <div>
-      <PostIt />
-    </div>
-    <div class="post-it-list">
-      <Card
-        v-for="n in 8"
-        :key="n"
-        :tape="false"
-      />
-    </div>
-  </main>
+  <CorkBackground>
+    <main class="container story-wrapper">
+      <PostIt>
+        <h2 class="m-0">Die Story</h2>
+      </PostIt>
+      <div>
+        <PostIt />
+      </div>
+      <div class="post-it-list">
+        <Card
+          v-for="n in 8"
+          :key="n"
+          :tape="false"
+        />
+      </div>
+    </main>
+  </CorkBackground>
 </template>
 
 <style scoped>
-/* TODO: remove this background when the background image is available */
-.container {
-  background-color: white;
-}
-
 .story-wrapper {
   display: flex;
   flex-direction: column;
