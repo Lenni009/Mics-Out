@@ -19,6 +19,7 @@ import logo from '~/assets/Logo.svg?no-inline';
       <div class="nav-links">
         <NuxtLink to="/">Home</NuxtLink>
         <NuxtLink to="/stream">Stream</NuxtLink>
+        <NuxtLink to="/story">Story</NuxtLink>
         <NuxtLink to="/about">Über uns</NuxtLink>
       </div>
       <TicketButton
