@@ -7,7 +7,7 @@ defineProps<{
 </script>
 
 <template>
-  <article class="sponsor-card text-center">
+  <article class="partner-card text-center">
     <h3 class="m-0">{{ name }}</h3>
     <img
       v-if="image"
@@ -19,7 +19,7 @@ defineProps<{
 </template>
 
 <style scoped>
-.sponsor-card {
+.partner-card {
   background-color: var(--light-color-hover);
   padding: 1rem;
   flex: 1;
