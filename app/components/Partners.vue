@@ -1,24 +1,24 @@
 <template>
-  <section class="sponsors container">
+  <section class="container">
     <div class="text-center">
-      <h2 class="sponsors-heading m-0">Unsere Sponsoren</h2>
-      <p class="sponsors-subheading">Vielen Dank für eure Unterstützung unseres studentischen Projektes.</p>
+      <h2 class="partners-heading m-0">Unsere Partner</h2>
+      <p class="partners-subheading">Vielen Dank für eure Unterstützung unseres studentischen Projektes.</p>
     </div>
-    <div class="sponsor-list">
-      <SponsorCard
-        name="Sponsor 01"
+    <div class="partner-list">
+      <PartnerCard
+        name="Partner 01"
         text="Theater der Jungen Welt"
       />
-      <SponsorCard
-        name="Sponsor 02"
+      <PartnerCard
+        name="Partner 02"
         text="Fakultät Informatik und Medien der HTWK Leipzig"
       />
-      <SponsorCard
-        name="Sponsor 03"
+      <PartnerCard
+        name="Partner 03"
         text="Platz für Logo & Namen"
       />
-      <SponsorCard
-        name="Sponsor 04"
+      <PartnerCard
+        name="Partner 04"
         text="Platz für Logo & Namen"
       />
     </div>
@@ -26,17 +26,17 @@
 </template>
 
 <style scoped>
-.sponsors-heading {
+.partners-heading {
   font-weight: var(--heading-weight);
   font-size: 3rem;
 }
 
-.sponsors-subheading {
+.partners-subheading {
   font-size: 1.5rem;
   margin-block: 0.5rem 3rem;
 }
 
-.sponsor-list {
+.partner-list {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;

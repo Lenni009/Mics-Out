@@ -6,7 +6,7 @@
     </div>
     <Description />
     <Socials />
-    <Sponsors />
+    <Partners />
   </main>
 </template>
 
