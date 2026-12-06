@@ -11,7 +11,6 @@
         <Card
           v-for="n in 8"
           :key="n"
-          :tape="false"
         />
       </div>
     </main>
