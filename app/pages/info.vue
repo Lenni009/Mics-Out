@@ -8,16 +8,42 @@
       <PostIt>
         <p>
           Löst mit uns am 21. Januar 2027 unseren spannenden Fall bei "Mic's Out", dem interaktiven Krimi! Karten für
-          die Veranstaltung im Theater der Jungen Welt gibt es hier: https://example.com!
+          die Veranstaltung im Theater der Jungen Welt gibt es hier:
+          <a
+            href="https://example.com"
+            target="_blank"
+            >https://example.com</a
+          >!
         </p>
-        <p>Alle Fakten zur Show:</p>
-        <ul class="data-grid">
+        <p class="m-0 facts-heading">Alle Fakten zur Show:</p>
+        <ul class="m-0 facts-grid">
           <li><span>Datum:</span><span>21. Januar 2027</span></li>
-          <li><span>Ort:</span><span>Theater der Jungen Welt, Lindenauer Markt 21, 04177 Leipzig</span></li>
-          <li><span>Uhrzeit:</span><span>19:30 Uhr | Livestream startet 20:00 Uhr</span></li>
+          <li>
+            <span>Ort:</span
+            ><a
+              href="https://www.openstreetmap.org/node/26022810"
+              target="_blank"
+              >Theater der Jungen Welt, Lindenauer Markt 21, 04177 Leipzig</a
+            >
+          </li>
+          <li><span>Uhrzeit:</span><span>19:30 Uhr; Livestream startet 20:00 Uhr</span></li>
           <li><span>Dauer:</span><span>1,5 Stunden</span></li>
           <li><span>Ticketpreis:</span><span>12 € / 9 € ermäßigt (ermäßigt: Studierende, Azubis)</span></li>
         </ul>
+
+        <div class="action-buttons">
+          <TicketButton />
+          <LinkButton
+            class="stream-link"
+            to="/stream"
+            text="Stream"
+            icon="bi:youtube"
+            color="var(--dark-color)"
+            hover-color="var(--dark-color-hover)"
+            background-color="var(--accent-color)"
+            hover-background="var(--accent-color-hover)"
+          />
+        </div>
       </PostIt>
     </main>
   </CorkBackground>
@@ -27,6 +53,34 @@
 .info-wrapper {
   display: flex;
   flex-direction: column;
+  gap: 1rem;
+}
+
+.facts-heading {
+  font-weight: bold;
+}
+
+.facts-grid {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  gap: 0.25rem 1rem;
+  padding: 0.5rem;
+
+  & > li {
+    grid-column: 1 / -1;
+
+    display: grid;
+    grid-template-columns: subgrid;
+
+    & > *:first-child {
+      font-weight: bold;
+    }
+  }
+}
+
+.action-buttons {
+  display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
 }
 </style>
