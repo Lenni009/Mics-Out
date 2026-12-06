@@ -126,7 +126,6 @@ useEventListener('keydown', handleKeydown);
   align-items: center;
   padding-block: var(--padding);
   position: relative;
-  z-index: 100;
 
   &:has(.mobile-nav) {
     padding-block-end: 0;
@@ -134,6 +133,7 @@ useEventListener('keydown', handleKeydown);
   }
 }
 
+.heading-wrapper,
 .header-right,
 .nav-links {
   display: flex;
@@ -167,6 +167,8 @@ useEventListener('keydown', handleKeydown);
 
 .main-title {
   width: 65px;
+  position: relative;
+  z-index: 1;
 }
 
 /* Mobile menu toggle */
@@ -230,7 +232,6 @@ useEventListener('keydown', handleKeydown);
     padding-block-start: 0;
     background-color: var(--light-color);
     box-shadow: 0 8px 20px alpha(from var(--dark-color) / 10%);
-    z-index: 101;
   }
 
   .mobile-nav-links {
