@@ -168,7 +168,7 @@ useEventListener('keydown', handleKeydown);
 .main-title {
   width: 65px;
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 /* Mobile menu toggle */
@@ -232,6 +232,7 @@ useEventListener('keydown', handleKeydown);
     padding-block-start: 0;
     background-color: var(--light-color);
     box-shadow: 0 8px 20px alpha(from var(--dark-color) / 10%);
+    z-index: 1;
   }
 
   .mobile-nav-links {
