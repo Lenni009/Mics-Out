@@ -228,7 +228,6 @@ useEventListener('keydown', handleKeydown);
     right: 0;
     padding: 1rem;
     padding-block-start: 0;
-    gap: 1rem;
     background-color: var(--light-color);
     box-shadow: 0 8px 20px alpha(from var(--dark-color) / 10%);
     z-index: 101;
