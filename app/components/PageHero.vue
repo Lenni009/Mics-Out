@@ -1,26 +1,26 @@
+<script setup lang="ts">
+import heroImg from '../assets/hero.webp';
+</script>
+
 <template>
-  <CorkBackground>
-  <section class="hero text-center">
-      <h2 class="title">Mic's Out</h2>
-      <p>Die letzte Show</p>
-    </section>
+  <CorkBackground class="hero-wrapper">
+    <img
+      :src="heroImg"
+      class="hero-img"
+      alt="Mic's Out Logo in der Mitte mit Bildunterschrift 'Die letzte Show'. Links unten ist ein Bild von einem Mikrofon auf dem Boden mit der Bildunterschrift 'Beweisstück 02 / Das Mikrofon'. Rechts ist ein Bild eines Sängers mit einer teilweise verdeckten Bildunterschrift. Der lesbare Teil ist 'die Bühne'."
+    />
   </CorkBackground>
 </template>
 
 <style scoped>
-.hero {
+.hero-wrapper {
   display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  justify-content: center;
   height: 20rem;
 
-  & > * {
-    margin: 0;
-  }
-
-  .title {
-    font-size: large;
+  .hero-img {
+    margin-inline: auto;
+    max-width: 100%;
+    object-fit: contain;
   }
 }
 </style>

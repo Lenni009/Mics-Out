@@ -1,9 +1,9 @@
 <template>
   <main>
-    <div class="initial">
-      <PageHero class="hero" />
+    <section class="initial">
+      <PageHero />
       <EventDetails />
-    </div>
+    </section>
     <Description />
     <Socials />
     <Partners />
@@ -15,9 +15,9 @@
 .initial {
   display: flex;
   flex-direction: column;
-  height: 80svb;
+  max-height: 80svb;
 
-  .hero {
+  & > * {
     flex: 1;
   }
 }
