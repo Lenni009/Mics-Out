@@ -15,7 +15,6 @@
 .initial {
   display: flex;
   flex-direction: column;
-  max-height: 80svb;
 
   & > * {
     flex: 1;
