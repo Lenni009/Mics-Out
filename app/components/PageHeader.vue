@@ -65,12 +65,7 @@ const links: Link[] = [
         >
       </nav>
 
-      <TicketButton
-        background-color="var(--primary-color)"
-        color="var(--light-color)"
-        hover-background="var(--primary-color-hover)"
-        hover-color="var(--light-color)"
-      />
+      <TicketButton />
     </div>
 
     <!-- Mobile menu button -->
@@ -109,12 +104,7 @@ const links: Link[] = [
           >
         </nav>
 
-        <TicketButton
-          background-color="var(--primary-color)"
-          color="var(--light-color)"
-          hover-background="var(--primary-color-hover)"
-          hover-color="var(--light-color)"
-        />
+        <TicketButton />
       </div>
     </Transition>
   </header>
