@@ -5,7 +5,7 @@ definePageMeta({
 </script>
 
 <template>
-  <main>
+  <main class="container legal">
     <h2>Impressum</h2>
 
     <section>
@@ -29,10 +29,10 @@ definePageMeta({
         <li>
           GitLab:
           <a
-            href="https://gitlab.dit.htwk-leipzig.de/studioproduktion-ii-2026-27/mics-out-website"
+            href="https://gitlab.dit.htwk-leipzig.de/studioproduktion-ii-2026-27"
             rel="noopener"
             target="_blank"
-            >GitLab Repository</a
+            >GitLab Repositories</a
           >
         </li>
       </ul>

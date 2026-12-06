@@ -5,7 +5,7 @@ definePageMeta({
 </script>
 
 <template>
-  <main>
+  <main class="container legal">
     <h2>Datenschutzerklärung</h2>
 
     <section>

@@ -29,7 +29,10 @@ body {
   font-family: Outfit, sans-serif;
   color: var(--dark-color);
   background-color: var(--light-color);
-  text-wrap: balance;
+
+  &:not(:has(.legal)) {
+    text-wrap: balance;
+  }
 }
 
 body,
