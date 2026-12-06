@@ -22,6 +22,7 @@ import heroImg from '../assets/hero.webp';
     max-width: 100%;
     object-fit: contain;
     max-height: 80svb;
+    min-height: 35svb;
   }
 }
 </style>
