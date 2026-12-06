@@ -49,3 +49,7 @@ body,
   margin-inline: auto;
   padding: var(--page-margin-block) var(--page-margin-inline);
 }
+
+.uppercase {
+  text-transform: uppercase;
+}
