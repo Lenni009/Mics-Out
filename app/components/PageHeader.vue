@@ -67,9 +67,11 @@ useEventListener('keydown', handleKeydown);
       type="button"
       @click="isMenuOpen = !isMenuOpen"
     >
-      <span :class="{ open: isMenuOpen }"></span>
-      <span :class="{ open: isMenuOpen }"></span>
-      <span :class="{ open: isMenuOpen }"></span>
+      <span
+        v-for="n in 3"
+        :key="n"
+        :class="{ open: isMenuOpen }"
+      ></span>
     </button>
 
     <!-- Mobile navigation -->
@@ -105,12 +107,12 @@ useEventListener('keydown', handleKeydown);
           >
         </nav>
 
-          <TicketButton
-            background-color="var(--primary-color)"
-            color="var(--light-color)"
-            hover-background="var(--primary-color-hover)"
-            hover-color="var(--light-color)"
-          />
+        <TicketButton
+          background-color="var(--primary-color)"
+          color="var(--light-color)"
+          hover-background="var(--primary-color-hover)"
+          hover-color="var(--light-color)"
+        />
       </div>
     </Transition>
   </header>
@@ -118,15 +120,20 @@ useEventListener('keydown', handleKeydown);
 
 <style scoped>
 .header {
+  --padding: 1rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-block: 1rem;
+  padding-block: var(--padding);
   position: relative;
   z-index: 100;
+
+  &:has(.mobile-nav) {
+    padding-block-end: 0;
+    margin-block-end: var(--padding);
+  }
 }
 
-.header-left,
 .header-right,
 .nav-links {
   display: flex;
@@ -158,10 +165,6 @@ useEventListener('keydown', handleKeydown);
   text-underline-offset: 0.25rem;
 }
 
-.heading-wrapper {
-  display: flex;
-}
-
 .main-title {
   width: 65px;
 }
@@ -179,11 +182,9 @@ useEventListener('keydown', handleKeydown);
   border: none;
   background: transparent;
   cursor: pointer;
-  z-index: 102;
 }
 
 .menu-toggle span {
-  display: block;
   width: 25px;
   height: 2px;
   background-color: var(--dark-color);
@@ -210,10 +211,6 @@ useEventListener('keydown', handleKeydown);
 }
 
 @media (max-width: 767px) {
-  .header {
-    flex-wrap: wrap;
-  }
-
   .desktop-nav {
     display: none;
   }
@@ -230,6 +227,7 @@ useEventListener('keydown', handleKeydown);
     left: 0;
     right: 0;
     padding: 1rem;
+    padding-block-start: 0;
     gap: 1rem;
     background-color: var(--light-color);
     box-shadow: 0 8px 20px alpha(from var(--dark-color) / 10%);
@@ -243,16 +241,6 @@ useEventListener('keydown', handleKeydown);
 
   .mobile-nav-links > * {
     padding: 1rem;
-  }
-
-  .mobile-ticket {
-    display: flex;
-    justify-content: center;
-    padding-top: 0.5rem;
-  }
-
-  .mobile-ticket :deep(button) {
-    width: 100%;
   }
 }
 
