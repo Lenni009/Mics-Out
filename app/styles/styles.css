@@ -29,6 +29,7 @@ body {
   font-family: Outfit, sans-serif;
   color: var(--dark-color);
   background-color: var(--light-color);
+  box-sizing: border-box;
 
   &:not(:has(.legal)) {
     text-wrap: balance;
@@ -48,4 +49,8 @@ body,
   max-width: 1250px;
   margin-inline: auto;
   padding: var(--page-margin-block) var(--page-margin-inline);
+}
+
+.uppercase {
+  text-transform: uppercase;
 }
