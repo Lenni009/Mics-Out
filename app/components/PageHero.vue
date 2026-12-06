@@ -32,6 +32,7 @@ import heroImg from '../assets/hero.webp';
   flex-direction: column;
   gap: 0.25rem;
   justify-content: center;
+  container-type: inline-size;
 
   .hero-img {
     margin-inline: auto;
@@ -45,11 +46,13 @@ import heroImg from '../assets/hero.webp';
     --rotation: 3deg;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: clamp(0.35rem, 1cqw, 0.75rem);
+
     position: absolute;
-    bottom: 2rem;
-    right: 30%;
-    padding: 1rem 1.5rem;
+    bottom: clamp(1rem, 5%, 3rem);
+    right: calc(clamp(40%, calc(50% - 5rem), 50%) - clamp(0rem, 35vw, 15rem));
+    padding: clamp(0.5rem, 2cqw, 1rem) clamp(0.75rem, 3cqw, 1.5rem);
+    max-width: min(90%, 28rem);
     background: var(--accent-color);
     rotate: var(--rotation);
     text-decoration: none;
@@ -59,17 +62,32 @@ import heroImg from '../assets/hero.webp';
       rotate var(--transition-duration);
 
     &:hover {
-      scale: 110%;
+      scale: 1.05;
       rotate: calc(var(--rotation) + 1deg);
     }
 
     .icon {
-      font-size: 2.5rem;
+      flex-shrink: 0;
+      font-size: clamp(1.5rem, 4cqw, 2.5rem);
     }
 
     .cta {
       font-weight: 550;
-      font-size: 1.5rem;
+      font-size: clamp(1rem, 2.5cqw, 1.5rem);
+    }
+
+    p {
+      font-size: clamp(0.65rem, 1.5cqw, 1rem);
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-wrapper {
+    .floating-box {
+      right: 5%;
+      bottom: 1.5rem;
+      max-width: 90%;
     }
   }
 }
