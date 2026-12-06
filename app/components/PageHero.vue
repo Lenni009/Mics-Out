@@ -1,8 +1,10 @@
 <template>
+  <CorkBackground>
   <section class="hero text-center">
-    <h2 class="title">Mic's Out</h2>
-    <p>Die letzte Show</p>
-  </section>
+      <h2 class="title">Mic's Out</h2>
+      <p>Die letzte Show</p>
+    </section>
+  </CorkBackground>
 </template>
 
 <style scoped>
@@ -11,7 +13,6 @@
   flex-direction: column;
   gap: 0.25rem;
   justify-content: center;
-  background-color: blue;
   height: 20rem;
 
   & > * {

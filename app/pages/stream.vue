@@ -1,32 +1,29 @@
 <template>
-  <div class="container stream-wrapper">
-    <PostIt>
-      <h2 class="m-0 text-center">Livestream</h2>
-    </PostIt>
-    <PostIt>
-      <div class="stream-components">
-        <YouTubeEmbed
-          class="stream"
-          src="https://www.youtube.com/embed/erg2bCBXs-4?si=p6svYk5pueJrmtR0&amp;controls=1&amp;autoplay=1&amp;loop=1&amp;mute=1&amp;playlist=erg2bCBXs-4"
-        />
-        <iframe
-          class="chat"
-          referrerpolicy="strict-origin-when-cross-origin"
-          src="https://www.youtube.com/live_chat?v=erg2bCBXs-4&amp;embed_domain=micsout.de"
-          title="YouTube Live Chat"
-        ></iframe>
-      </div>
-      <Interaction />
-    </PostIt>
-  </div>
+  <CorkBackground>
+    <main class="container stream-wrapper">
+      <PostIt>
+        <h2 class="m-0 text-center">Livestream</h2>
+      </PostIt>
+      <PostIt>
+        <div class="stream-components">
+          <YouTubeEmbed
+            class="stream"
+            src="https://www.youtube.com/embed/erg2bCBXs-4?si=p6svYk5pueJrmtR0&amp;controls=1&amp;autoplay=1&amp;loop=1&amp;mute=1&amp;playlist=erg2bCBXs-4"
+          />
+          <iframe
+            class="chat"
+            referrerpolicy="strict-origin-when-cross-origin"
+            src="https://www.youtube.com/live_chat?v=erg2bCBXs-4&amp;embed_domain=micsout.de"
+            title="YouTube Live Chat"
+          ></iframe>
+        </div>
+        <Interaction />
+      </PostIt>
+    </main>
+  </CorkBackground>
 </template>
 
 <style scoped>
-/* TODO: remove this background when the background image is available */
-.container {
-  background-color: white;
-}
-
 .stream-wrapper {
   display: flex;
   flex-direction: column;
