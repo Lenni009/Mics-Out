@@ -14,6 +14,19 @@ const handleKeydown = (event: KeyboardEvent) => {
 };
 
 useEventListener('keydown', handleKeydown);
+
+interface Link {
+  url: string;
+  text: string;
+}
+
+const links: Link[] = [
+  { url: '/', text: 'Home' },
+  { url: '/stream', text: 'Stream' },
+  { url: '/info', text: 'Infos' },
+  { url: '/story', text: 'Story' },
+  { url: '/about', text: 'Über uns' },
+];
 </script>
 
 <template>
@@ -44,10 +57,12 @@ useEventListener('keydown', handleKeydown);
         class="nav-links"
         aria-label="Main navigation"
       >
-        <NuxtLink to="/">Home</NuxtLink>
-        <NuxtLink to="/stream">Stream</NuxtLink>
-        <NuxtLink to="/story">Story</NuxtLink>
-        <NuxtLink to="/about">Über uns</NuxtLink>
+        <NuxtLink
+          v-for="{ url, text } in links"
+          :key="url"
+          :to="url"
+          >{{ text }}</NuxtLink
+        >
       </nav>
 
       <TicketButton
@@ -86,24 +101,11 @@ useEventListener('keydown', handleKeydown);
           class="mobile-nav-links"
         >
           <NuxtLink
-            to="/"
+            v-for="{ url, text } in links"
+            :key="url"
+            :to="url"
             @click="closeMenu"
-            >Home</NuxtLink
-          >
-          <NuxtLink
-            to="/stream"
-            @click="closeMenu"
-            >Stream</NuxtLink
-          >
-          <NuxtLink
-            to="/story"
-            @click="closeMenu"
-            >Story</NuxtLink
-          >
-          <NuxtLink
-            to="/about"
-            @click="closeMenu"
-            >Über uns</NuxtLink
+            >{{ text }}</NuxtLink
           >
         </nav>
 
