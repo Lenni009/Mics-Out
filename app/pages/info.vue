@@ -13,7 +13,7 @@
             href="https://www.theaterderjungenweltleipzig.de/spielplan/spielplan/detail/mics-out-die-letzte-show"
             target="_blank"
             >https://www.theaterderjungenweltleipzig.de/spielplan/spielplan/detail/mics-out-die-letzte-show</a
-          >!
+          >
         </p>
         <p class="m-0 facts-heading">Alle Fakten zur Show:</p>
         <ul class="m-0 facts-grid">
