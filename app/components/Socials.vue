@@ -7,16 +7,16 @@
       </div>
       <div class="socials-right">
         <div class="social-posts">
-          <SocialPost
+          <!-- <SocialPost
             heading="Backstage"
             description="Beitrag einsetzen"
             :img="{ src: '', alt: '' }"
-          />
-          <SocialPost
+          /> -->
+          <!-- <SocialPost
             heading="Show-Momente"
             description="Beitrag einsetzen"
             :img="{ src: '', alt: '' }"
-          />
+          /> -->
           <SocialPost
             heading="Unsere Socials"
             description="Folgt uns und bleibt dran"
