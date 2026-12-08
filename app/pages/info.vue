@@ -33,7 +33,8 @@
 
         <div class="action-buttons">
           <TicketButton />
-          <LinkButton
+          <!-- TODO: reactivate when stream is set up -->
+          <!-- <LinkButton
             class="stream-link"
             to="/stream"
             text="Stream"
@@ -42,7 +43,7 @@
             hover-color="var(--dark-color-hover)"
             background-color="var(--accent-color)"
             hover-background="var(--accent-color-hover)"
-          />
+          /> -->
         </div>
       </PostIt>
     </main>
