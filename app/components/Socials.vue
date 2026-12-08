@@ -22,7 +22,8 @@
             description="Folgt uns und bleibt dran"
           >
             <div class="socials-list">
-              <NuxtLink
+              <!-- TODO: reactivate when stream is set up -->
+              <!-- <NuxtLink
                 href="https://youtube.com"
                 target="_blank"
                 external
@@ -32,7 +33,7 @@
                   name="bi:youtube"
                 />
                 <span>YouTube</span>
-              </NuxtLink>
+              </NuxtLink> -->
               <NuxtLink
                 href="https://www.instagram.com/mics.out"
                 target="_blank"
