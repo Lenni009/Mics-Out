@@ -7,7 +7,7 @@
     hover-color="var(--light-color-hover)"
     icon="material-symbols:arrow-outward"
     target="_blank"
-    to="https://example.com"
+    to="https://www.theaterderjungenweltleipzig.de/spielplan/spielplan/detail/mics-out-die-letzte-show"
     text="Tickets"
     external
   />
