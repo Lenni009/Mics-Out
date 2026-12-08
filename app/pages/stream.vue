@@ -40,6 +40,7 @@
     }
 
     .chat {
+      max-width: 100%;
       flex: 0.25;
     }
   }
