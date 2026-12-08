@@ -34,7 +34,7 @@
                 <span>YouTube</span>
               </NuxtLink>
               <NuxtLink
-                href="https://youtube.com"
+                href="https://www.instagram.com/mics.out"
                 target="_blank"
                 external
               >
