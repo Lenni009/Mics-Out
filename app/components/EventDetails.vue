@@ -29,6 +29,11 @@
       font-weight: bold;
       gap: 0.5rem;
       flex-wrap: wrap;
+      font-size: 1.5rem;
+
+      & > p {
+        margin-block: 1rem;
+      }
     }
   }
 }
