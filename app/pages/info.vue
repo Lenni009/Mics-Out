@@ -62,7 +62,7 @@
 
 .facts-grid {
   display: grid;
-  grid-template-columns: max-content max-content;
+  grid-template-columns: max-content auto;
   gap: 0.25rem 1rem;
   padding: 0.5rem;
   margin-block-end: 1rem;
