@@ -22,20 +22,28 @@
             description="Folgt uns und bleibt dran"
           >
             <div class="socials-list">
-              <a href="https://youtube.com">
+              <NuxtLink
+                href="https://youtube.com"
+                target="_blank"
+                external
+              >
                 <Icon
                   class="icon"
                   name="bi:youtube"
                 />
                 <span>YouTube</span>
-              </a>
-              <a href="https://youtube.com">
+              </NuxtLink>
+              <NuxtLink
+                href="https://youtube.com"
+                target="_blank"
+                external
+              >
                 <Icon
                   class="icon"
                   name="bi:instagram"
                 />
                 <span>Instagram</span>
-              </a>
+              </NuxtLink>
             </div>
           </SocialPost>
         </div>

@@ -9,10 +9,11 @@
         <p>
           Löst mit uns am 21. Januar 2027 unseren spannenden Fall bei "Mic's Out", dem interaktiven Krimi! Karten für
           die Veranstaltung im Theater der Jungen Welt gibt es hier:
-          <a
+          <NuxtLink
             href="https://www.theaterderjungenweltleipzig.de/spielplan/spielplan/detail/mics-out-die-letzte-show"
             target="_blank"
-            >https://www.theaterderjungenweltleipzig.de/spielplan/spielplan/detail/mics-out-die-letzte-show</a
+            external
+            >https://www.theaterderjungenweltleipzig.de/spielplan/spielplan/detail/mics-out-die-letzte-show</NuxtLink
           >
         </p>
         <p class="m-0 facts-heading">Alle Fakten zur Show:</p>
@@ -20,10 +21,11 @@
           <li><span>Datum:</span><span>21. Januar 2027</span></li>
           <li>
             <span>Ort:</span
-            ><a
+            ><NuxtLink
               href="https://www.openstreetmap.org/node/26022810"
               target="_blank"
-              >Theater der Jungen Welt, Lindenauer Markt 21, 04177 Leipzig</a
+              external
+              >Theater der Jungen Welt, Lindenauer Markt 21, 04177 Leipzig</NuxtLink
             >
           </li>
           <li><span>Uhrzeit:</span><span>19:30 Uhr; Livestream startet 20:00 Uhr</span></li>
