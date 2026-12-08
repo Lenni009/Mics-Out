@@ -4,7 +4,8 @@
       <div class="event-details text-center">
         <p>21. Januar 2027</p>
         <p>20 Uhr</p>
-        <p>Theater der Jungen Welt & <NuxtLink to="/stream">Online</NuxtLink></p>
+        <!-- TODO: reactivate when stream is set up -->
+        <p>Theater der Jungen Welt<!-- & <NuxtLink to="/stream">Online</NuxtLink> --></p>
       </div>
     </div>
   </section>

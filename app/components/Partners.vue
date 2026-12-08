@@ -13,14 +13,15 @@
         name="Partner 02"
         text="Fakultät Informatik und Medien der HTWK Leipzig"
       />
-      <PartnerCard
+      <!-- TODO: add partners when known -->
+      <!-- <PartnerCard
         name="Partner 03"
         text="Platz für Logo & Namen"
-      />
-      <PartnerCard
+      /> -->
+      <!-- <PartnerCard
         name="Partner 04"
         text="Platz für Logo & Namen"
-      />
+      /> -->
     </div>
   </section>
 </template>

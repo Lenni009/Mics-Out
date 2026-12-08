@@ -9,7 +9,8 @@ import heroImg from '../assets/hero.webp';
       class="hero-img"
       alt="Mic's Out Logo in der Mitte mit Bildunterschrift 'Die letzte Show'. Links unten ist ein Bild von einem Mikrofon auf dem Boden mit der Bildunterschrift 'Beweisstück 02 / Das Mikrofon'. Rechts ist ein Bild eines Sängers mit einer teilweise verdeckten Bildunterschrift. Der lesbare Teil ist 'die Bühne'."
     />
-    <NuxtLink
+    <!-- TODO: reactivate when stream is set up -->
+    <!-- <NuxtLink
       class="floating-box"
       href="/stream"
     >
@@ -21,7 +22,7 @@ import heroImg from '../assets/hero.webp';
         <p class="cta m-0">Zum Stream</p>
         <p class="m-0">Mic's Out - Die letzte Show</p>
       </div>
-    </NuxtLink>
+    </NuxtLink> -->
   </CorkBackground>
 </template>
 

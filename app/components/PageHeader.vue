@@ -20,12 +20,13 @@ interface Link {
   text: string;
 }
 
+// TODO: reactivate pages when finished
 const links: Link[] = [
   { url: '/', text: 'Home' },
-  { url: '/stream', text: 'Stream' },
+  // { url: '/stream', text: 'Stream' },
   { url: '/info', text: 'Infos' },
-  { url: '/story', text: 'Story' },
-  { url: '/about', text: 'Über uns' },
+  // { url: '/story', text: 'Story' },
+  // { url: '/about', text: 'Über uns' },
 ];
 </script>
 
