@@ -1,6 +1,10 @@
-# Nuxt Minimal Starter
+# Mic's Out Website
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Website for the Mic's Out live production.
+
+## Design
+
+https://www.figma.com/design/ddkT2ThQK4zQScJKsW1SDl/Website-für-Mic-s-Out
 
 ## Setup
 
@@ -35,5 +39,3 @@ Locally preview production build:
 # npm
 npm run preview
 ```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
