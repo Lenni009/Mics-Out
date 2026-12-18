@@ -1,7 +1,7 @@
 <template>
   <section class="event-details-section striped">
     <div class="event-details-wrapper container">
-      <div class="event-details text-center">
+      <div class="event-details text-center text-bold">
         <p>21. Januar 2027</p>
         <p>20 Uhr</p>
         <!-- TODO: reactivate when stream is set up -->
@@ -26,7 +26,6 @@
       justify-content: space-between;
       background-color: var(--accent-color);
       padding-inline: 2rem;
-      font-weight: bold;
       gap: 0.5rem;
       flex-wrap: wrap;
       font-size: 1.5rem;
