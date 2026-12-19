@@ -30,6 +30,7 @@
 .partners-heading {
   font-weight: var(--heading-weight);
   font-size: 3rem;
+  color: var(--primary-color);
 }
 
 .partners-subheading {
