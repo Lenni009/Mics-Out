@@ -12,12 +12,10 @@ defineProps<Profile>();
     <div class="profile">
       <p class="profile-header">Steckbrief</p>
       <h4 class="m-0">{{ name }}</h4>
-      <hr />
       <div class="role">
         <p class="text-bold">Rolle</p>
         <p>{{ role }}</p>
       </div>
-      <hr />
       <ul>
         <li
           v-for="bullet in bulletPoints"
@@ -55,6 +53,7 @@ defineProps<Profile>();
 .role {
   display: flex;
   gap: 0.5rem;
+  border-block: 2px solid alpha(from var(--light-color) / 30%);
 
   & > * {
     flex: 1;
