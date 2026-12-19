@@ -25,13 +25,25 @@
       display: flex;
       justify-content: space-between;
       background-color: var(--accent-color);
-      padding-inline: 2rem;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      font-size: 1.5rem;
+      gap: 0.75rem;
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      padding-inline: clamp(0.75rem, 3vw, 2rem);
 
       & > p {
         margin-block: 1rem;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .event-details {
+        flex-direction: column;
+        gap: 0;
+        font-size: 1.25rem;
+        text-wrap: balance;
+
+        & > p {
+          margin-block: 0.25rem;
+        }
       }
     }
   }
