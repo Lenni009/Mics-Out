@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import logoUrl from '../assets/Logo.svg';
+import logoUrl from '../assets/Logo.svg?no-inline';
 </script>
 
 <template>
