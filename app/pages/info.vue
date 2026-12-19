@@ -16,7 +16,7 @@
             >https://www.theaterderjungenweltleipzig.de/spielplan/spielplan/detail/mics-out-die-letzte-show</NuxtLink
           >
         </p>
-        <p class="m-0 facts-heading">Alle Fakten zur Show:</p>
+        <p class="m-0 text-bold">Alle Fakten zur Show:</p>
         <ul class="m-0 facts-grid">
           <li><span>Datum:</span><span>21. Januar 2027</span></li>
           <li>
@@ -57,10 +57,6 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
-}
-
-.facts-heading {
-  font-weight: bold;
 }
 
 .facts-grid {

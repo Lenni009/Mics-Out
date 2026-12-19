@@ -16,7 +16,7 @@ const props = defineProps<
 <template>
   <NuxtLink
     v-bind="props"
-    class="link-button"
+    class="link-button text-bold"
   >
     <span>{{ text }}</span>
     <Icon
@@ -28,7 +28,6 @@ const props = defineProps<
 
 <style scoped>
 .link-button {
-  font-weight: bold;
   text-decoration: none;
   padding: 1rem;
   background-color: v-bind(backgroundColor);

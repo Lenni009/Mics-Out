@@ -45,6 +45,10 @@ body,
   text-align: center;
 }
 
+.text-bold {
+  font-weight: bold;
+}
+
 .container {
   max-width: 1250px;
   margin-inline: auto;
