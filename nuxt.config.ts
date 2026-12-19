@@ -10,6 +10,11 @@ export default defineNuxtConfig({
 
   routeRules: {
     '/_db': { redirect: `https://${process.env.PROJECT_DRIZZLE_URL_PROD}` },
+    '/*': { prerender: true },
+  },
+
+  prerender: {
+    ignore: ['/stream', '/interaktion'],
   },
 
   app: {
