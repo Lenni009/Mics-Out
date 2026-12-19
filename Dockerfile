@@ -10,9 +10,6 @@ COPY . ./
 RUN npm ci
 RUN npm run build
 
-WORKDIR /app/.output/server
-RUN npm install
-
 # production stage
 FROM docker.io/bitnami/node-min:latest AS prod
 
