@@ -55,6 +55,7 @@ defineProps<Profile>();
 .profile-heading {
   color: var(--accent-color);
   font-weight: 500;
+  letter-spacing: 2px;
 }
 
 .role {
