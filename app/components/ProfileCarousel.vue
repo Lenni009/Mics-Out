@@ -12,59 +12,65 @@ const isTablet = computed(() => width.value < tabletBreakpoint);
 </script>
 
 <template>
-  <PostIt>
-    <div class="carousel-wrapper">
-      <div class="header">
-        <h3 class="m-0">Personen der Story</h3>
-        <div>{{ currentPage + 1 }} / {{ totalAmountOfPages }}</div>
-      </div>
-      <Profile v-bind="profile" />
-      <div class="paginator">
-        <button
-          v-if="!isTablet || isMobile"
-          class="base-btn action-btn"
-          @click="prev()"
-        >
-          <Icon
-            class="icon"
-            name="material-symbols:arrow-left-alt"
-          />
-          <span>Zurück</span>
-        </button>
-        <ClientOnly>
-          <div
-            v-if="!isMobile"
-            class="jump-btns"
+  <div class="carousel-wrapper">
+    <Card>
+      <div class="carousel-content-wrapper">
+        <div class="header">
+          <h3 class="m-0">Personen der Story</h3>
+          <div>{{ currentPage + 1 }} / {{ totalAmountOfPages }}</div>
+        </div>
+        <Profile v-bind="profile" />
+        <div class="paginator">
+          <button
+            v-if="!isTablet || isMobile"
+            class="base-btn action-btn"
+            @click="prev()"
           >
-            <button
-              v-for="n in totalAmountOfPages"
-              :class="{ 'action-btn': currentPage === n - 1 }"
-              :key="n"
-              class="base-btn page-btn"
-              @click="goToPage(n - 1)"
+            <Icon
+              class="icon"
+              name="material-symbols:arrow-left-alt"
+            />
+            <span>Zurück</span>
+          </button>
+          <ClientOnly>
+            <div
+              v-if="!isMobile"
+              class="jump-btns"
             >
-              {{ n }}
-            </button>
-          </div>
-        </ClientOnly>
-        <button
-          v-if="!isTablet || isMobile"
-          class="base-btn action-btn"
-          @click="next()"
-        >
-          <span>Weiter</span>
-          <Icon
-            class="icon"
-            name="material-symbols:arrow-right-alt"
-          />
-        </button>
+              <button
+                v-for="n in totalAmountOfPages"
+                :class="{ 'action-btn': currentPage === n - 1 }"
+                :key="n"
+                class="base-btn page-btn"
+                @click="goToPage(n - 1)"
+              >
+                {{ n }}
+              </button>
+            </div>
+          </ClientOnly>
+          <button
+            v-if="!isTablet || isMobile"
+            class="base-btn action-btn"
+            @click="next()"
+          >
+            <span>Weiter</span>
+            <Icon
+              class="icon"
+              name="material-symbols:arrow-right-alt"
+            />
+          </button>
+        </div>
       </div>
-    </div>
-  </PostIt>
+    </Card>
+  </div>
 </template>
 
 <style scoped>
 .carousel-wrapper {
+  margin-inline: auto;
+}
+
+.carousel-content-wrapper {
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -92,7 +98,9 @@ const isTablet = computed(() => width.value < tabletBreakpoint);
 }
 
 .base-btn {
-  transition: background-color var(--transition-duration);
+  transition:
+    background-color var(--transition-duration),
+    color var(--transition-duration);
   cursor: pointer;
 }
 
