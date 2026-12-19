@@ -1,3 +1,8 @@
+<script setup lang="ts">
+import fimLogo from '../assets/logo_fim.png';
+import tdjwLogo from '../assets/logo_tdjw.svg?no-inline';
+</script>
+
 <template>
   <section class="container">
     <div class="text-center">
@@ -6,12 +11,12 @@
     </div>
     <div class="partner-list">
       <PartnerCard
-        name="Partner 01"
-        text="Theater der Jungen Welt"
+        :image="tdjwLogo"
+        name="Theater der Jungen Welt"
       />
       <PartnerCard
-        name="Partner 02"
-        text="Fakultät Informatik und Medien der HTWK Leipzig"
+        :image="fimLogo"
+        name="Fakultät Informatik und Medien der HTWK Leipzig"
       />
       <!-- TODO: add partners when known -->
       <!-- <PartnerCard

@@ -2,7 +2,6 @@
 defineProps<{
   name: string;
   image?: string;
-  text: string;
 }>();
 </script>
 
@@ -13,8 +12,8 @@ defineProps<{
       v-if="image"
       :alt="`${name} Logo`"
       :src="image"
+      class="partner-logo"
     />
-    <p class="m-0">{{ text }}</p>
   </article>
 </template>
 
@@ -23,5 +22,15 @@ defineProps<{
   background-color: var(--light-color-hover);
   padding: 1rem;
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+
+  .partner-logo {
+    max-width: 200px;
+    width: 100%;
+    margin-block: auto;
+  }
 }
 </style>
