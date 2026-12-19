@@ -30,7 +30,7 @@
           </li>
           <li><span>Uhrzeit:</span><span>19:30 Uhr; Livestream startet 20:00 Uhr</span></li>
           <li><span>Dauer:</span><span>1,5 Stunden</span></li>
-          <li><span>Ticketpreis:</span><span>12 € / 9 € ermäßigt (ermäßigt: Studierende, Azubis)</span></li>
+          <li><span>Ticketpreis:</span><span>12 € / 9 € ermäßigt</span></li>
         </ul>
 
         <div class="action-buttons">
