@@ -40,7 +40,7 @@ import logoUrl from '../assets/Logo.svg';
           </div>
         </PostIt>
       </div>
-      <Carousel />
+      <ProfileCarousel />
     </main>
   </CorkBackground>
 </template>
