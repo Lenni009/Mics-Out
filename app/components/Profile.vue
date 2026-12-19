@@ -10,13 +10,13 @@ defineProps<Profile>();
       class="character-img"
     />
     <div class="profile">
-      <p class="profile-header">Steckbrief</p>
-      <h4 class="m-0">{{ name }}</h4>
+      <p class="m-0 profile-heading uppercase">Steckbrief</p>
+      <h4 class="m-0 profile-name">{{ name }}</h4>
       <div class="role">
         <p class="text-bold">Rolle</p>
         <p>{{ role }}</p>
       </div>
-      <ul>
+      <ul class="profile-description">
         <li
           v-for="bullet in bulletPoints"
           :key="bullet"
@@ -46,8 +46,15 @@ defineProps<Profile>();
   max-width: 250px;
 }
 
-.profile-header {
+.profile-name {
+  font-size: 2.5rem;
+  font-weight: var(--heading-weight);
+  margin-block: 0.5rem 1rem;
+}
+
+.profile-heading {
   color: var(--accent-color);
+  font-weight: 500;
 }
 
 .role {
@@ -58,5 +65,9 @@ defineProps<Profile>();
   & > * {
     flex: 1;
   }
+}
+
+.profile-description {
+  padding-inline-start: 1.5rem;
 }
 </style>
