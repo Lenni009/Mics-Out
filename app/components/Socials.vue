@@ -61,20 +61,26 @@
   .socials {
     display: flex;
     gap: 1rem;
+    flex-wrap: wrap;
+
+    & > * {
+      min-width: 200px;
+    }
   }
 }
 
 .socials-heading {
   font-size: 2rem;
   font-weight: var(--heading-weight);
+  margin-block: 0 1.5rem;
 }
 
 .socials-left {
-  flex: 0.5;
+  flex: 0.5 1 200px;
 }
 
 .socials-right {
-  flex: 1;
+  flex: 1 1 400px;
   align-self: center;
 
   .social-posts {

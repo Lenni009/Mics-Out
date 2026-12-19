@@ -21,6 +21,11 @@
 .description {
   display: flex;
   gap: 1rem;
+  flex-wrap: wrap;
+
+  & > * {
+    min-width: 200px;
+  }
 }
 
 .description-left {
