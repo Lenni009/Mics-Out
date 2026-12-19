@@ -16,7 +16,7 @@ const isTablet = computed(() => width.value < tabletBreakpoint);
     <Card>
       <div class="carousel-content-wrapper">
         <div class="header">
-          <h3 class="m-0">Personen der Story</h3>
+          <h3 class="m-0 heading">Personen der Story</h3>
           <div>{{ currentPage + 1 }} / {{ totalAmountOfPages }}</div>
         </div>
         <Profile v-bind="profile" />
@@ -68,6 +68,7 @@ const isTablet = computed(() => width.value < tabletBreakpoint);
 <style scoped>
 .carousel-wrapper {
   margin-inline: auto;
+  width: min(100%, 900px);
 }
 
 .carousel-content-wrapper {
@@ -79,6 +80,11 @@ const isTablet = computed(() => width.value < tabletBreakpoint);
 .header {
   flex-wrap: wrap;
   align-items: center;
+
+  .heading {
+    font-size: 1.5rem;
+    font-weight: var(--heading-weight);
+  }
 }
 
 .header,
