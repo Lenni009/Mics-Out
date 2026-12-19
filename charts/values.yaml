@@ -1,5 +1,6 @@
 hosts:
   frontend: &frontend_host 'FRONTEND_URL'
+  frontendwww: &frontend_host_www 'FRONTEND_URL_WWW'
   drizzle: &drizzle_host 'DRIZZLE_URL'
 
 replicaCount: 1
@@ -54,11 +55,25 @@ readinessProbe:
 middlewares:
   httpsIPWhitelist:
     name: drizzle-whitelist
+  wwwRedirect:
+    name: www-redirect
+    regex: "^https?://www\\.micsout\\.de/(.*)"
+    replacement: "https://micsout.de/${1}"
 
 ingresses:
   app:
     hosts:
       - host: *frontend_host
+        http:
+          paths:
+            - path: /
+              pathType: ImplementationSpecific
+              backend:
+                service:
+                  name: *app_name
+                  port:
+                    number: *app_port
+      - host: *frontend_host_www
         http:
           paths:
             - path: /
