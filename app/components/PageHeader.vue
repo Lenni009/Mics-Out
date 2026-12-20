@@ -31,87 +31,96 @@ const links: Link[] = [
 </script>
 
 <template>
-  <header class="header container">
-    <div class="header-left">
-      <NuxtLink
-        href="/"
-        @click="closeMenu"
-      >
-        <h1
-          aria-label="Mic's Out"
-          class="m-0 heading-wrapper"
-          id="main-heading"
-        >
-          <img
-            :src="logo"
-            alt="Mic's Out Logo"
-            aria-labelledby="main-heading"
-            class="main-title"
-          />
-        </h1>
-      </NuxtLink>
-    </div>
-
-    <!-- Desktop navigation -->
-    <div class="header-right desktop-nav">
-      <nav
-        class="nav-links"
-        aria-label="Main navigation"
-      >
+  <div class="header-wrapper">
+    <header class="header container">
+      <div class="header-left">
         <NuxtLink
-          v-for="{ url, text } in links"
-          :key="url"
-          :to="url"
-          >{{ text }}</NuxtLink
+          href="/"
+          @click="closeMenu"
         >
-      </nav>
+          <h1
+            aria-label="Mic's Out"
+            class="m-0 heading-wrapper"
+            id="main-heading"
+          >
+            <img
+              :src="logo"
+              alt="Mic's Out Logo"
+              aria-labelledby="main-heading"
+              class="main-title"
+            />
+          </h1>
+        </NuxtLink>
+      </div>
 
-      <TicketButton />
-    </div>
-
-    <!-- Mobile menu button -->
-    <button
-      :aria-expanded="isMenuOpen"
-      :aria-label="isMenuOpen ? 'Menü schließen' : 'Menü öffnen'"
-      aria-controls="mobile-navigation"
-      class="menu-toggle"
-      type="button"
-      @click="isMenuOpen = !isMenuOpen"
-    >
-      <span
-        v-for="n in 3"
-        :key="n"
-        :class="{ open: isMenuOpen }"
-      ></span>
-    </button>
-
-    <!-- Mobile navigation -->
-    <Transition name="menu">
-      <div
-        v-if="isMenuOpen"
-        class="mobile-nav"
-        id="mobile-navigation"
-      >
+      <!-- Desktop navigation -->
+      <div class="header-right desktop-nav">
         <nav
-          aria-label="Mobile navigation"
-          class="mobile-nav-links"
+          class="nav-links"
+          aria-label="Main navigation"
         >
           <NuxtLink
             v-for="{ url, text } in links"
             :key="url"
             :to="url"
-            @click="closeMenu"
             >{{ text }}</NuxtLink
           >
         </nav>
 
         <TicketButton />
       </div>
-    </Transition>
-  </header>
+
+      <!-- Mobile menu button -->
+      <button
+        :aria-expanded="isMenuOpen"
+        :aria-label="isMenuOpen ? 'Menü schließen' : 'Menü öffnen'"
+        aria-controls="mobile-navigation"
+        class="menu-toggle"
+        type="button"
+        @click="isMenuOpen = !isMenuOpen"
+      >
+        <span
+          v-for="n in 3"
+          :key="n"
+          :class="{ open: isMenuOpen }"
+        ></span>
+      </button>
+
+      <!-- Mobile navigation -->
+      <Transition name="menu">
+        <div
+          v-if="isMenuOpen"
+          class="mobile-nav"
+          id="mobile-navigation"
+        >
+          <nav
+            aria-label="Mobile navigation"
+            class="mobile-nav-links"
+          >
+            <NuxtLink
+              v-for="{ url, text } in links"
+              :key="url"
+              :to="url"
+              @click="closeMenu"
+              >{{ text }}</NuxtLink
+            >
+          </nav>
+
+          <TicketButton />
+        </div>
+      </Transition>
+    </header>
+  </div>
 </template>
 
 <style scoped>
+.header-wrapper {
+  position: sticky;
+  top: 0;
+  background-color: var(--light-color);
+  z-index: 999;
+}
+
 .header {
   --padding: 1rem;
   display: flex;
