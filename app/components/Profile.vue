@@ -44,6 +44,7 @@ defineProps<Profile>();
 
 .character-img {
   max-width: 250px;
+  margin-inline: auto;
 }
 
 .profile-name {
