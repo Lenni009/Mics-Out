@@ -3,12 +3,6 @@ import { profiles } from '~/variables/profiles';
 
 const totalAmountOfPages = profiles.length;
 const { state: profile, index: currentPage, next, prev, go: goToPage } = useCycleList(profiles);
-
-const tabletBreakpoint = 630;
-const mobileBreakpoint = 450;
-const { width } = useWindowSize();
-const isMobile = computed(() => width.value < mobileBreakpoint);
-const isTablet = computed(() => width.value < tabletBreakpoint);
 </script>
 
 <template>
@@ -22,7 +16,6 @@ const isTablet = computed(() => width.value < tabletBreakpoint);
         <Profile v-bind="profile" />
         <div class="paginator">
           <button
-            v-if="!isTablet || isMobile"
             class="base-btn action-btn"
             @click="prev()"
           >
@@ -32,24 +25,18 @@ const isTablet = computed(() => width.value < tabletBreakpoint);
             />
             <span>Zurück</span>
           </button>
-          <ClientOnly>
-            <div
-              v-if="!isMobile"
-              class="jump-btns"
+          <div class="jump-btns">
+            <button
+              v-for="n in totalAmountOfPages"
+              :class="{ 'active-btn': currentPage === n - 1 }"
+              :key="n"
+              class="base-btn page-btn"
+              @click="goToPage(n - 1)"
             >
-              <button
-                v-for="n in totalAmountOfPages"
-                :class="{ 'action-btn': currentPage === n - 1 }"
-                :key="n"
-                class="base-btn page-btn"
-                @click="goToPage(n - 1)"
-              >
-                {{ n }}
-              </button>
-            </div>
-          </ClientOnly>
+              {{ n }}
+            </button>
+          </div>
           <button
-            v-if="!isTablet || isMobile"
             class="base-btn action-btn"
             @click="next()"
           >
@@ -101,6 +88,7 @@ const isTablet = computed(() => width.value < tabletBreakpoint);
 
 .jump-btns {
   gap: 0.5rem;
+  margin-inline: auto;
 }
 
 .base-btn {
@@ -117,7 +105,8 @@ const isTablet = computed(() => width.value < tabletBreakpoint);
   width: 2.5rem;
 }
 
-.action-btn {
+.action-btn,
+.active-btn {
   display: flex;
   gap: 0.25rem;
   align-items: center;
@@ -133,6 +122,20 @@ const isTablet = computed(() => width.value < tabletBreakpoint);
 
   .icon {
     font-size: 1rem;
+  }
+}
+
+/* mobile */
+@media (width < 450px) {
+  .jump-btns {
+    display: none;
+  }
+}
+
+/* tablet */
+@media (450px <= width < 650px) {
+  .action-btn {
+    display: none;
   }
 }
 </style>
