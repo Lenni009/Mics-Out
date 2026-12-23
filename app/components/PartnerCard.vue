@@ -20,6 +20,7 @@ defineProps<{
         :alt="`${name} Logo`"
         :src="image"
         class="partner-logo"
+        loading="lazy"
       />
     </NuxtLink>
   </article>
