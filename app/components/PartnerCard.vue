@@ -2,18 +2,26 @@
 defineProps<{
   name: string;
   image?: string;
+  link?: string;
 }>();
 </script>
 
 <template>
   <article class="partner-card text-center">
     <h3 class="m-0">{{ name }}</h3>
-    <img
+    <NuxtLink
       v-if="image"
-      :alt="`${name} Logo`"
-      :src="image"
-      class="partner-logo"
-    />
+      :to="link"
+      target="_blank"
+      class="logo-wrapper"
+      external
+    >
+      <img
+        :alt="`${name} Logo`"
+        :src="image"
+        class="partner-logo"
+      />
+    </NuxtLink>
   </article>
 </template>
 
@@ -27,10 +35,14 @@ defineProps<{
   align-items: center;
   gap: 1rem;
 
-  .partner-logo {
-    max-width: 200px;
-    width: 100%;
+  .logo-wrapper {
+    display: flex;
     margin-block: auto;
+
+    .partner-logo {
+      max-width: 200px;
+      width: 100%;
+    }
   }
 }
 </style>

@@ -12,11 +12,13 @@ import tdjwLogo from '../assets/logo_tdjw.svg?no-inline';
     <div class="partner-list">
       <PartnerCard
         :image="tdjwLogo"
+        link="https://www.theaterderjungenweltleipzig.de/"
         name="Theater der Jungen Welt"
       />
       <PartnerCard
         :image="fimLogo"
         name="Fakultät Informatik und Medien der HTWK Leipzig"
+        link="https://fim.htwk-leipzig.de/"
       />
       <!-- TODO: add partners when known -->
       <!-- <PartnerCard
