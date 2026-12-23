@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import fimLogo from '../assets/logo_fim.png';
-import tdjwLogo from '../assets/logo_tdjw.svg?no-inline';
+import tdjwLogo from '../assets/logo_tdjw.png';
 </script>
 
 <template>
