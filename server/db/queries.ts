@@ -1,14 +1,14 @@
-import { and, eq, ne } from 'drizzle-orm';
-import { users, votes } from './schema';
+import { and, eq } from 'drizzle-orm';
+import { ballots, votes } from './schema';
 import { db } from './db';
 
 // true: user can vote / false: user cannot vote
 export async function getUserVoteStatus(userId: string, voteId: number) {
   const result = await db
     .select()
-    .from(users)
-    .where(and(eq(users.userId, userId), ne(users.lastVotedIn, voteId)));
-  return Boolean(result.length);
+    .from(ballots)
+    .where(and(eq(ballots.userId, userId), eq(ballots.voteId, voteId)));
+  return !result.length;
 }
 
 // true: vote is open / false: vote is closed
