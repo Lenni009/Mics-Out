@@ -13,7 +13,11 @@ export default defineEventHandler(async (event) => {
     addUser(userId),
   ]);
 
-  setCookie(event, 'user', userId);
+  setCookie(event, 'user', userId, {
+    httpOnly: true,
+    secure: true,
+    sameSite: 'lax',
+  });
 
   // check that user is eligible and vote is open
   const [canUserVote, isVoteOpen] = await Promise.all([getUserVoteStatus(userId, voteId), getVoteOpenStatus(voteId)]);
