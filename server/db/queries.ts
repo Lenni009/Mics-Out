@@ -19,3 +19,8 @@ export async function getVoteOpenStatus(voteId: number) {
     .where(and(eq(votes.voteId, voteId), eq(votes.isOpen, true)));
   return Boolean(result.length);
 }
+
+export async function getCurrentVote() {
+  const result = await db.select({ voteId: votes.voteId }).from(votes).where(eq(votes.isOpen, true));
+  return result.at(0);
+}
