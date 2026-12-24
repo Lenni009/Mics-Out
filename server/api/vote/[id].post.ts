@@ -7,7 +7,11 @@ import { errors } from '#server/variables/errors';
 export default defineEventHandler(async (event) => {
   const userId = getCookie(event, 'user') ?? crypto.randomUUID();
 
-  const [{ id: voteId }] = await Promise.all([getValidatedRouterParams(event, Id.parse), addUser(userId)]);
+  const [{ id: voteId }, { id: voteOption }] = await Promise.all([
+    getValidatedRouterParams(event, Id.parse),
+    readValidatedBody(event, Id.parse),
+    addUser(userId),
+  ]);
 
   setCookie(event, 'user', userId);
 
@@ -16,5 +20,5 @@ export default defineEventHandler(async (event) => {
 
   if (!canUserVote || !isVoteOpen) throw errors.forbidden;
 
-  await addVote(userId, voteId, 0); // TODO: replace the "0" with the actual option that was voted for
+  await addVote(userId, voteId, voteOption);
 });
