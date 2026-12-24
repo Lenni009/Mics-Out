@@ -37,6 +37,7 @@ async function vote() {
 
   <button
     :disabled="!isVoteButtonClickable"
+    type="button"
     @click="vote()"
   >
     Abschicken
