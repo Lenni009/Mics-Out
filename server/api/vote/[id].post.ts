@@ -2,10 +2,11 @@ import { Id, VoteOptionSchema } from '#server/types/voteId';
 import { getUserVoteStatus, getVoteOpenStatus } from '#server/db/queries';
 import { addUser } from '../../db/inserts';
 import { addVote } from '../../db/updates';
+import { cookies } from '#server/variables/cookies';
 import { errors } from '#server/variables/errors';
 
 export default defineEventHandler(async (event) => {
-  const userId = getCookie(event, 'user') ?? crypto.randomUUID();
+  const userId = getCookie(event, cookies.user) ?? crypto.randomUUID();
 
   const [{ id: voteId }, { voteOption }] = await Promise.all([
     getValidatedRouterParams(event, Id.parse),
@@ -13,7 +14,7 @@ export default defineEventHandler(async (event) => {
     addUser(userId),
   ]);
 
-  setCookie(event, 'user', userId, {
+  setCookie(event, cookies.user, userId, {
     httpOnly: true,
     secure: true,
     sameSite: 'lax',
