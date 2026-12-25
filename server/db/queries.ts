@@ -1,5 +1,5 @@
 import { and, eq } from 'drizzle-orm';
-import { ballots, votes } from './schema';
+import { ballots, voteOptions, votes } from './schema';
 import { db } from './db';
 
 // true: user can vote / false: user cannot vote
@@ -23,4 +23,22 @@ export async function getVoteOpenStatus(voteId: number) {
 export async function getCurrentVote() {
   const result = await db.select({ voteId: votes.voteId }).from(votes).where(eq(votes.isOpen, true));
   return result.at(0);
+}
+
+export async function getVoteDetails(voteId: number) {
+  const result = await db
+    .select({
+      voteId: votes.voteId,
+      isOpen: votes.isOpen,
+      question: votes.question,
+      options: {
+        optionId: voteOptions.optionId,
+        optionText: voteOptions.optionText,
+        optionImage: voteOptions.optionImage,
+      },
+    })
+    .from(votes)
+    .leftJoin(voteOptions, eq(votes.voteId, voteOptions.voteId))
+    .where(eq(votes.voteId, voteId));
+  return result;
 }
