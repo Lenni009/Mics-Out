@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { getSpecificVoteData, getVoteData, submitVote } from '~/utils/api';
+import { characterImages } from '~/variables/characters';
 
 const voteOption = ref<number>();
 
@@ -19,13 +20,19 @@ async function vote() {
   await submitVote(voteId.value, voteOption.value);
   await refresh();
 }
+
+function isProperCharacterName(name: string): name is keyof typeof characterImages {
+  return name in characterImages;
+}
+
+const getImageFromName = (name: string) => (isProperCharacterName(name) ? characterImages[name] : name);
 </script>
 
 <template>
   <template v-if="voteData && !hasVoted">
     <p>{{ voteData.question }}</p>
     <label
-      v-for="{ optionId, optionText } in voteData.options"
+      v-for="{ optionId, optionText, optionImage } in voteData.options"
       :key="optionId"
     >
       <input
@@ -35,6 +42,11 @@ async function vote() {
         v-model="voteOption"
       />
       <span>{{ optionText }}</span>
+      <img
+        v-if="optionImage"
+        :src="getImageFromName(optionImage)"
+        alt="Foto der Person"
+      />
     </label>
 
     <button
