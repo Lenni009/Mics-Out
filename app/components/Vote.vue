@@ -1,0 +1,175 @@
+<script setup lang="ts">
+import type { VoteDetailsSchema } from '#shared/types/voteDetails';
+import { characterImages } from '~/variables/characters';
+import { submitVote } from '~/utils/api';
+
+const props = defineProps<VoteDetailsSchema & { voteId: number }>();
+const emit = defineEmits(['vote']);
+
+const voteOption = ref<number>();
+
+const isVoteButtonClickable = computed(() => voteOption.value !== undefined);
+
+async function vote() {
+  if (voteOption.value === undefined) return;
+  await submitVote(props.voteId, voteOption.value);
+  emit('vote');
+}
+
+function isProperCharacterName(name: string): name is keyof typeof characterImages {
+  return name in characterImages;
+}
+
+const getImageFromName = (name: string) => (isProperCharacterName(name) ? characterImages[name] : name);
+</script>
+
+<template>
+  <p class="question text-bold">{{ question }}</p>
+  <div class="vote-options">
+    <label
+      v-for="{ optionId, optionText, optionImage } in options"
+      :class="{ 'is-selected': voteOption === optionId }"
+      :key="optionId"
+      class="vote-option"
+    >
+      <input
+        v-model="voteOption"
+        :value="optionId"
+        name="suspect"
+        type="radio"
+      />
+
+      <div class="option-header">
+        <span class="option-text">{{ optionText }}</span>
+        <span class="selection-indicator">
+          <span></span>
+        </span>
+      </div>
+
+      <img
+        v-if="optionImage"
+        :src="getImageFromName(optionImage)"
+        alt="Foto der Person"
+        class="option-image"
+      />
+    </label>
+  </div>
+
+  <button
+    :disabled="!isVoteButtonClickable"
+    :inert="!isVoteButtonClickable"
+    type="button"
+    class="action-btn base-btn submit-btn"
+    @click="vote()"
+  >
+    Abschicken
+  </button>
+</template>
+
+<style scoped>
+.question {
+  font-size: larger;
+}
+
+.submit-btn {
+  margin-block-start: 1rem;
+  font-size: large;
+  padding: 1rem;
+
+  &[inert] {
+    background-color: color-mix(in srgb, var(--primary-color) 100%, white 40%);
+  }
+}
+
+.vote-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 18px;
+  width: 100%;
+}
+
+.vote-option {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  border: 2px solid alpha(from var(--secondary-color) / 75%);
+  border-radius: 14px;
+  background: var(--light-color);
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    background-color var(--transition-duration),
+    border-color var(--transition-duration);
+
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &:hover {
+    border-color: var(--primary-color);
+    background: var(--light-color-hover);
+  }
+
+  /* Selected card */
+  &.is-selected {
+    border-color: var(--primary-color);
+    background: var(--light-color-hover);
+
+    .option-text {
+      color: var(--primary-color);
+      font-weight: 700;
+    }
+
+    .selection-indicator {
+      background: var(--primary-color);
+      border-color: var(--primary-color);
+
+      span {
+        transform: scale(1);
+      }
+    }
+  }
+
+  /* Keyboard accessibility */
+  &:focus-within {
+    outline: 1px solid var(--accent-color);
+  }
+}
+
+/* Header */
+.option-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 4px;
+}
+
+/* Selection indicator */
+.selection-indicator {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border: 2px solid var(--secondary-color);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+
+  span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    transform: scale(0);
+  }
+}
+
+/* Image */
+.option-image {
+  object-fit: contain;
+}
+</style>
