@@ -1,4 +1,4 @@
-import { and, eq } from 'drizzle-orm';
+import { and, count, eq } from 'drizzle-orm';
 import { ballots, voteOptions, votes } from './schema';
 import { db } from './db';
 
@@ -21,7 +21,10 @@ export async function getVoteOpenStatus(voteId: number) {
 }
 
 export async function getCurrentVote() {
-  const result = await db.select({ voteId: votes.voteId }).from(votes).where(eq(votes.isOpen, true));
+  const result = await db
+    .select({ voteId: votes.voteId, showResult: votes.showResult })
+    .from(votes)
+    .where(eq(votes.isOpen, true));
   return result.at(0);
 }
 
@@ -39,5 +42,25 @@ export async function getVoteDetails(voteId: number) {
     .from(votes)
     .leftJoin(voteOptions, eq(votes.voteId, voteOptions.voteId))
     .where(eq(votes.voteId, voteId));
+  return result;
+}
+
+export async function getVoteResult(voteId: number) {
+  const result = await db
+    .select({
+      showResult: votes.showResult,
+      question: votes.question,
+      options: {
+        optionId: voteOptions.optionId,
+        optionText: voteOptions.optionText,
+        optionImage: voteOptions.optionImage,
+        voteCount: count(ballots.vote),
+      },
+    })
+    .from(votes)
+    .leftJoin(voteOptions, eq(votes.voteId, voteOptions.voteId))
+    .leftJoin(ballots, eq(voteOptions.optionId, ballots.vote))
+    .where(eq(votes.voteId, voteId))
+    .groupBy(votes.question, voteOptions.optionId, voteOptions.optionText, voteOptions.optionImage);
   return result;
 }
