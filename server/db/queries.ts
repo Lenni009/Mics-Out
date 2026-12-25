@@ -1,4 +1,4 @@
-import { and, count, eq } from 'drizzle-orm';
+import { and, count, desc, eq, or } from 'drizzle-orm';
 import { ballots, voteOptions, votes } from './schema';
 import { db } from './db';
 
@@ -24,7 +24,9 @@ export async function getCurrentVote() {
   const result = await db
     .select({ voteId: votes.voteId, showResult: votes.showResult })
     .from(votes)
-    .where(eq(votes.isOpen, true));
+    .where(or(eq(votes.isOpen, true), eq(votes.showResult, true)))
+    .orderBy(desc(votes.voteId))
+    .limit(1);
   return result.at(0);
 }
 
