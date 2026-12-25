@@ -22,6 +22,13 @@
       "when": 1798193688447,
       "tag": "0002_white_blazing_skull",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1798216235820,
+      "tag": "0003_hesitant_goblin_queen",
+      "breakpoints": true
     }
   ]
 }

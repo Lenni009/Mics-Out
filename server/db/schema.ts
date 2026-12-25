@@ -3,6 +3,7 @@ import { integer, primaryKey, sqliteTable, text } from 'drizzle-orm/sqlite-core'
 export const votes = sqliteTable('votes', {
   voteId: integer().primaryKey({ autoIncrement: true }),
   isOpen: integer({ mode: 'boolean' }).notNull().default(false),
+  showResult: integer({ mode: 'boolean' }).notNull().default(false),
   question: text().notNull(),
 });
 
