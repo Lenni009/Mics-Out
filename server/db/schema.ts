@@ -1,2 +1,33 @@
-// oxlint-disable-next-line unicorn/require-module-specifiers -- TODO: remove this when the file has actual content
-export {};
+import { integer, primaryKey, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+
+export const votes = sqliteTable('votes', {
+  voteId: integer().primaryKey({ autoIncrement: true }),
+  isOpen: integer({ mode: 'boolean' }).notNull().default(false),
+  showResult: integer({ mode: 'boolean' }).notNull().default(false),
+  question: text().notNull(),
+});
+
+export const users = sqliteTable('users', {
+  userId: text().primaryKey(),
+});
+
+export const voteOptions = sqliteTable('vote_options', {
+  optionId: integer().primaryKey({ autoIncrement: true }),
+  voteId: integer()
+    .notNull()
+    .references(() => votes.voteId),
+  optionText: text().notNull(),
+  optionImage: text(),
+});
+
+export const ballots = sqliteTable(
+  'ballots',
+  {
+    userId: text().notNull(),
+    voteId: integer().notNull(),
+    vote: integer()
+      .notNull()
+      .references(() => voteOptions.optionId), // option that was voted for
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.voteId] })],
+);

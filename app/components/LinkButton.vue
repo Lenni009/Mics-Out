@@ -16,7 +16,7 @@ const props = defineProps<
 <template>
   <NuxtLink
     v-bind="props"
-    class="link-button text-bold"
+    class="link-button base-btn text-bold"
   >
     <span>{{ text }}</span>
     <Icon
@@ -35,9 +35,6 @@ const props = defineProps<
   display: flex;
   align-items: center;
   gap: 0.25rem;
-  transition:
-    color var(--transition-duration),
-    background-color var(--transition-duration);
 
   &:hover {
     background-color: v-bind(hoverBackground);

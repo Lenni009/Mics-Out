@@ -1,0 +1,68 @@
+import { and, count, desc, eq, or } from 'drizzle-orm';
+import { ballots, voteOptions, votes } from './schema';
+import { db } from './db';
+
+// true: user can vote / false: user cannot vote
+export async function getUserVoteStatus(userId: string, voteId: number) {
+  const result = await db
+    .select()
+    .from(ballots)
+    .where(and(eq(ballots.userId, userId), eq(ballots.voteId, voteId)));
+  return !result.length;
+}
+
+// true: vote is open / false: vote is closed
+export async function getVoteOpenStatus(voteId: number) {
+  const result = await db
+    .select()
+    .from(votes)
+    .where(and(eq(votes.voteId, voteId), eq(votes.isOpen, true)));
+  return Boolean(result.length);
+}
+
+export async function getCurrentVote() {
+  const result = await db
+    .select({ voteId: votes.voteId, showResult: votes.showResult })
+    .from(votes)
+    .where(or(eq(votes.isOpen, true), eq(votes.showResult, true)))
+    .orderBy(desc(votes.voteId))
+    .limit(1);
+  return result.at(0);
+}
+
+export async function getVoteDetails(voteId: number) {
+  const result = await db
+    .select({
+      isOpen: votes.isOpen,
+      question: votes.question,
+      options: {
+        optionId: voteOptions.optionId,
+        optionText: voteOptions.optionText,
+        optionImage: voteOptions.optionImage,
+      },
+    })
+    .from(votes)
+    .leftJoin(voteOptions, eq(votes.voteId, voteOptions.voteId))
+    .where(eq(votes.voteId, voteId));
+  return result;
+}
+
+export async function getVoteResult(voteId: number) {
+  const result = await db
+    .select({
+      showResult: votes.showResult,
+      question: votes.question,
+      options: {
+        optionId: voteOptions.optionId,
+        optionText: voteOptions.optionText,
+        optionImage: voteOptions.optionImage,
+        voteCount: count(ballots.vote),
+      },
+    })
+    .from(votes)
+    .leftJoin(voteOptions, eq(votes.voteId, voteOptions.voteId))
+    .leftJoin(ballots, eq(voteOptions.optionId, ballots.vote))
+    .where(eq(votes.voteId, voteId))
+    .groupBy(votes.question, voteOptions.optionId, voteOptions.optionText, voteOptions.optionImage);
+  return result;
+}

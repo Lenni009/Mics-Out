@@ -58,3 +58,30 @@ body,
 .uppercase {
   text-transform: uppercase;
 }
+
+.base-btn {
+  transition:
+    background-color var(--transition-duration),
+    color var(--transition-duration);
+  cursor: pointer;
+}
+
+.action-btn,
+.active-btn {
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+  justify-content: center;
+  color: var(--light-color);
+  background-color: var(--primary-color);
+  padding: 0.5rem;
+  border: none;
+
+  &:hover {
+    background-color: var(--primary-color-hover);
+  }
+
+  .icon {
+    font-size: 1rem;
+  }
+}
