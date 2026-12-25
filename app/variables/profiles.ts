@@ -1,16 +1,10 @@
-import julianImg from '../assets/profiles/julian.png';
-import kommissarImg from '../assets/profiles/kommissar.png';
-import lizzImg from '../assets/profiles/lizz.png';
-import maikImg from '../assets/profiles/maik.png';
-import technikerImg from '../assets/profiles/techniker.png';
-import thomasImg from '../assets/profiles/thomas.png';
-import veraImg from '../assets/profiles/vera.png';
+import { characterImages } from './characters';
 
 export const profiles: Profile[] = [
   {
     name: 'Maik',
     role: 'Sänger',
-    img: maikImg,
+    img: characterImages.maik,
     bulletPoints: [
       '32 Jahre alt',
       'Laut, charismatisch und provokant',
@@ -24,7 +18,7 @@ export const profiles: Profile[] = [
   {
     name: 'Julian',
     role: 'Schlagzeuger',
-    img: julianImg,
+    img: characterImages.julian,
     bulletPoints: [
       '29 Jahre alt',
       'Introvertiert und feinfühlig',
@@ -38,7 +32,7 @@ export const profiles: Profile[] = [
   {
     name: 'Vera',
     role: 'Bassistin',
-    img: veraImg,
+    img: characterImages.vera,
     bulletPoints: [
       '34 Jahre alt',
       'Laut, charismatisch und provokant',
@@ -50,25 +44,25 @@ export const profiles: Profile[] = [
   {
     name: 'Thomas',
     role: 'Manager',
-    img: thomasImg,
+    img: characterImages.thomas,
     bulletPoints: ['Gewandter Netzwerker und sourveränder Geschäftsmann'],
   },
   {
     name: 'Lizz',
     role: 'Vor-Act, Content-Creator',
-    img: lizzImg,
+    img: characterImages.lizz,
     bulletPoints: ['Vor-Act der Tour und zugleich eine präsente Content-Creatorin'],
   },
   {
-    name: 'Techniker',
+    name: 'Alex',
     role: 'Techniker',
-    img: technikerImg,
+    img: characterImages.alex,
     bulletPoints: ['Unscheinbares Mitglied der Crew'],
   },
   {
     name: 'Kommissar',
     role: 'Kommissar',
-    img: kommissarImg,
+    img: characterImages.kommissar,
     bulletPoints: [
       '35 Jahre alt',
       'Exzentrisch, rational und beobachtend',
@@ -76,4 +70,4 @@ export const profiles: Profile[] = [
       'Durch einen mysteriösen Fall wird er als externer Ermittler hinzugezogen und übernimmt die Aufklärung des Falls',
     ],
   },
-];
+] as const;
