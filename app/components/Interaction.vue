@@ -1,14 +1,17 @@
 <script setup lang="ts">
-import { getSpecificVoteData, getVoteData } from '~/utils/api';
+import { getSpecificVoteData, getSpecificVoteResult, getVoteData } from '~/utils/api';
 
 const { data, refresh } = await getVoteData();
 
-useIntervalFn(() => refresh(), 2000);
+const refreshInterval = 2000; // interval in which the page refreshes its data
+useIntervalFn(() => refresh(), refreshInterval);
 
 const voteId = computed(() => data.value?.voteId ?? 0);
 const hasVoted = computed(() => data.value?.hasVoted ?? false);
+const showResult = computed(() => data.value?.showResult ?? false);
 
 const { data: voteData } = await getSpecificVoteData(voteId);
+const { data: voteResult } = await getSpecificVoteResult(voteId);
 </script>
 
 <template>
@@ -19,6 +22,11 @@ const { data: voteData } = await getSpecificVoteData(voteId);
     @vote="refresh()"
   />
 
-  <p v-else-if="hasVoted">Du hast erfolgreich abgestimmt!</p>
+  <VoteResult
+    v-else-if="voteResult && showResult"
+    v-bind="voteResult"
+  />
+
+  <p v-else-if="!showResult && hasVoted">Du hast erfolgreich abgestimmt!</p>
   <p v-else>Gerade läuft keine Abstimmung</p>
 </template>
