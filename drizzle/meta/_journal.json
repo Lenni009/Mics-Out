@@ -15,6 +15,13 @@
       "when": 1798114723989,
       "tag": "0001_groovy_squirrel_girl",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798193688447,
+      "tag": "0002_white_blazing_skull",
+      "breakpoints": true
     }
   ]
 }
