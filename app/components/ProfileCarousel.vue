@@ -91,38 +91,11 @@ const { state: profile, index: currentPage, next, prev, go: goToPage } = useCycl
   margin-inline: auto;
 }
 
-.base-btn {
-  transition:
-    background-color var(--transition-duration),
-    color var(--transition-duration);
-  cursor: pointer;
-}
-
 .page-btn {
   color: var(--dark-color);
   border: 1px solid var(--primary-color);
   aspect-ratio: 1;
   width: 2.5rem;
-}
-
-.action-btn,
-.active-btn {
-  display: flex;
-  gap: 0.25rem;
-  align-items: center;
-  justify-content: center;
-  color: var(--light-color);
-  background-color: var(--primary-color);
-  padding: 0.5rem;
-  border: none;
-
-  &:hover {
-    background-color: var(--primary-color-hover);
-  }
-
-  .icon {
-    font-size: 1rem;
-  }
 }
 
 /* mobile */
