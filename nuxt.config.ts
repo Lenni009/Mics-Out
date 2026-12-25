@@ -1,7 +1,11 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  modules: ['@vueuse/nuxt', '@nuxt/icon/module'],
+  modules: ['@vue.ts/complex-types/nuxt', '@vueuse/nuxt', '@nuxt/icon/module'],
   css: ['@/styles/styles.css'],
+  complexTypes: {
+    tsconfigPath: '.nuxt/tsconfig.app.json',
+  },
+
   typescript: {
     typeCheck: process.env.NODE_ENV === 'production',
   },

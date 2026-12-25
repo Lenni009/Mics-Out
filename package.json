@@ -31,6 +31,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "@vue.ts/complex-types": "^1.0.0-beta.13",
     "oxfmt": "^0.73.0",
     "oxlint": "^1.88.0",
     "oxlint-tsgolint": "^7.0.2004"
