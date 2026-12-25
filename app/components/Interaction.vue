@@ -1,45 +1,50 @@
 <script setup lang="ts">
-import { getVoteData, submitVote } from '~/utils/api';
+import { getSpecificVoteData, getVoteData, submitVote } from '~/utils/api';
 
-const options = ref(['Julian', 'Vera']);
 const voteOption = ref<number>();
 
 const { data, refresh } = await getVoteData();
 
 useIntervalFn(() => refresh(), 2000);
 
-const voteId = computed(() => data.value?.voteId ?? null);
+const voteId = computed(() => data.value?.voteId ?? 0);
 const hasVoted = computed(() => data.value?.hasVoted ?? false);
 
-// const isVoteButtonClickable = computed(() => voteOption.value !== undefined && !hasVoted.value);
-const isVoteButtonClickable = true;
+const { data: voteData } = await getSpecificVoteData(voteId);
+
+const isVoteButtonClickable = computed(() => voteOption.value !== undefined && !hasVoted.value);
 
 async function vote() {
-  if (voteId.value === null || voteOption.value === undefined || hasVoted.value) return;
+  if (voteId.value === 0 || voteOption.value === undefined || hasVoted.value) return;
   await submitVote(voteId.value, voteOption.value);
   await refresh();
 }
 </script>
 
 <template>
-  <label
-    v-for="(name, index) in options"
-    :key="name"
-  >
-    <input
-      type="radio"
-      name="suspect"
-      :value="index"
-      v-model="voteOption"
-    />
-    <span>{{ name }}</span>
-  </label>
+  <template v-if="voteData && !hasVoted">
+    <p>{{ voteData.question }}</p>
+    <label
+      v-for="{ optionId, optionText } in voteData.options"
+      :key="optionId"
+    >
+      <input
+        type="radio"
+        name="suspect"
+        :value="optionId"
+        v-model="voteOption"
+      />
+      <span>{{ optionText }}</span>
+    </label>
 
-  <button
-    :disabled="!isVoteButtonClickable"
-    type="button"
-    @click="vote()"
-  >
-    Abschicken
-  </button>
+    <button
+      :disabled="!isVoteButtonClickable"
+      type="button"
+      @click="vote()"
+    >
+      Abschicken
+    </button>
+  </template>
+  <p v-else-if="hasVoted">Du hast erfolgreich abgestimmt!</p>
+  <p v-else>Gerade läuft keine Abstimmung</p>
 </template>

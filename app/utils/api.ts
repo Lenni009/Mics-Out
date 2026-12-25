@@ -10,3 +10,8 @@ export async function getVoteData() {
 
   return { data, refresh };
 }
+
+export async function getSpecificVoteData(voteId: MaybeRefOrGetter<number>) {
+  const { data } = await useFetch(() => `/api/vote/${toValue(voteId)}`);
+  return { data };
+}
