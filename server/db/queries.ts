@@ -28,7 +28,6 @@ export async function getCurrentVote() {
 export async function getVoteDetails(voteId: number) {
   const result = await db
     .select({
-      voteId: votes.voteId,
       isOpen: votes.isOpen,
       question: votes.question,
       options: {
