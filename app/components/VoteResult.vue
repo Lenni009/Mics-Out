@@ -1,0 +1,121 @@
+<script setup lang="ts">
+import type { VoteResultSchema } from '#shared/types/voteResult';
+
+const props = defineProps<VoteResultSchema>();
+
+const totalVotes = computed(() => props.options.reduce((sum, option) => sum + option.voteCount, 0));
+
+function getPercentage(votes: number) {
+  if (!totalVotes.value) return 0;
+  return (votes / totalVotes.value) * 100;
+}
+const getRoundedPercentage = (percentage: number) => Math.round(getPercentage(percentage));
+</script>
+
+<template>
+  <p class="question text-bold">{{ question }}</p>
+  <div class="poll-results">
+    <div class="poll-header">
+      <span>Abstimmungsergebnisse</span>
+      <span>{{ totalVotes }} {{ totalVotes === 1 ? 'Stimme' : 'Stimmen' }}</span>
+    </div>
+
+    <div
+      v-for="option in options"
+      :key="option.optionId"
+      class="poll-option"
+    >
+      <div class="option-info">
+        <span class="option-text">
+          {{ option.optionText }}
+        </span>
+
+        <span class="option-percentage"> {{ getRoundedPercentage(option.voteCount) }}% </span>
+      </div>
+
+      <div class="progress-track">
+        <progress
+          :value="getPercentage(option.voteCount)"
+          max="100"
+        >
+          {{ getRoundedPercentage(option.voteCount) }}%
+        </progress>
+      </div>
+
+      <div class="option-votes">
+        {{ option.voteCount }}
+        {{ option.voteCount === 1 ? 'Stimme' : 'Stimmen' }}
+      </div>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.question {
+  font-size: larger;
+}
+
+.poll-results {
+  background: var(--light-color);
+  color: var(--dark-color);
+  padding: 24px;
+  border-radius: 12px;
+  font-family: inherit;
+}
+
+.poll-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: var(--secondary-color);
+}
+
+.poll-option {
+  margin-bottom: 20px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.option-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.option-text {
+  font-weight: 600;
+  color: var(--dark-color);
+}
+
+.option-percentage {
+  font-weight: 700;
+  color: var(--primary-color);
+  white-space: nowrap;
+}
+
+progress {
+  width: 100%;
+  border: none;
+  border-radius: 20px;
+  background: var(--light-color-hover);
+
+  &::-webkit-progress-value,
+  &::-moz-progress-bar {
+    background: var(--primary-color);
+    transition: width var(--transition-duration);
+  }
+}
+
+.option-votes {
+  text-align: right;
+  font-size: 12px;
+  color: var(--secondary-color);
+  margin-top: 5px;
+}
+</style>
