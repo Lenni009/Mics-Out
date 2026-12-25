@@ -6,8 +6,9 @@ export default defineEventHandler(async (event) => {
 
   const currentVote = await getCurrentVote();
   const voteId = currentVote?.voteId ?? null;
+  const showResult = currentVote?.showResult ?? false;
 
   const canUserVote = await getUserVoteStatus(userId, voteId ?? 0);
 
-  return { voteId, hasVoted: !canUserVote };
+  return { voteId, showResult, hasVoted: !canUserVote };
 });
