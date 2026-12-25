@@ -21,6 +21,5 @@ export default defineEventHandler(async (event) => {
 
   const formattedVoteDetails = VoteDetailsSchema.parse({ question: firstRowOfDetails.question, options: voteOptions });
 
-
   return formattedVoteDetails;
 });
