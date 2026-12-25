@@ -1,7 +1,5 @@
 <template>
   <main class="container">
-    <PostIt>
-      <Interaction />
-    </PostIt>
+    <Interaction />
   </main>
 </template>
