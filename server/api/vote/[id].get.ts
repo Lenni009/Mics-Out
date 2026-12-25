@@ -1,7 +1,7 @@
 import { getUserVoteStatus, getVoteDetails } from '#server/db/queries';
-import { VoteDetailsSchema } from '#server/types/voteDetails';
 import { cookies } from '#server/variables/cookies';
 import { errors } from '#server/variables/errors';
+import { voteDetailsSchema } from '#shared/types/voteDetails';
 
 export default defineEventHandler(async (event) => {
   const userId = getCookie(event, cookies.user) ?? '';
@@ -19,7 +19,7 @@ export default defineEventHandler(async (event) => {
 
   const voteOptions = voteDetails.map((item) => item.options).filter(Boolean);
 
-  const formattedVoteDetails = VoteDetailsSchema.parse({ question: firstRowOfDetails.question, options: voteOptions });
+  const formattedVoteDetails = voteDetailsSchema.parse({ question: firstRowOfDetails.question, options: voteOptions });
 
   return formattedVoteDetails;
 });
