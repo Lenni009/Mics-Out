@@ -29,7 +29,7 @@ const getImageFromName = (name: string) => (isProperCharacterName(name) ? charac
 </script>
 
 <template>
-  <template v-if="voteData && !hasVoted">
+  <template v-if="voteData && !hasVoted && voteId">
     <p class="question text-bold">{{ voteData.question }}</p>
     <div class="vote-options">
       <label
