@@ -11,5 +11,9 @@
   color: var(--dark-color);
   padding: 1rem;
   align-self: flex-start;
+
+  &.full-width {
+    align-self: unset;
+  }
 }
 </style>
