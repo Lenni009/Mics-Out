@@ -98,6 +98,10 @@ const { state: profile, index: currentPage, next, prev, go: goToPage } = useCycl
   width: 2.5rem;
 }
 
+.active-btn {
+  color: var(--light-color);
+}
+
 /* mobile */
 @media (width < 450px) {
   .jump-btns {
