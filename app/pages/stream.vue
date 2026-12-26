@@ -7,11 +7,7 @@
       <PostIt class="full-width">
         <div class="stream-container">
           <div class="stream">
-            <iframe
-              src="https://www.youtube.com/embed/erg2bCBXs-4?controls=1&autoplay=1&loop=1&mute=1&playlist=erg2bCBXs-4"
-              title="YouTube Stream"
-              allowfullscreen
-            ></iframe>
+            <YouTubeEmbed src="https://www.youtube.com/embed/erg2bCBXs-4" />
           </div>
 
           <div class="chat">

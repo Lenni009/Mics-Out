@@ -12,7 +12,7 @@ const id = computed(() => {
   const lastUrlItem = url?.pathname.split('/').findLast(Boolean);
   return videoId ?? lastUrlItem ?? '';
 });
-const link = computed(() => `https://www.youtube.com/embed/${id.value}`);
+const link = computed(() => `https://www.youtube.com/embed/${id.value}?autoplay=1&mute=1`);
 
 const ytObjSchema = z.object({
   title: z.string(),
@@ -23,21 +23,9 @@ const title = computed(() => ytObjSchema.safeParse(jsonData.value).data?.title ?
 </script>
 
 <template>
-  <div class="youtube">
-    <iframe
-      :src="link"
-      :title
-      loading="lazy"
-      allowfullscreen
-    ></iframe>
-  </div>
+  <iframe
+    :src="link"
+    :title
+    allowfullscreen
+  ></iframe>
 </template>
-
-<style scoped>
-.youtube,
-.youtube iframe {
-  width: 100%;
-  aspect-ratio: 16/9;
-  border: none;
-}
-</style>
