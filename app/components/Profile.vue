@@ -43,7 +43,7 @@ defineProps<Profile>();
 }
 
 .character-img {
-  max-width: 250px;
+  max-width: min(100%, 250px);
   margin-inline: auto;
 }
 
