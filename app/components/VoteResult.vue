@@ -16,7 +16,7 @@ const getRoundedPercentage = (percentage: number) => Math.round(getPercentage(pe
   <p class="question text-bold">{{ question }}</p>
   <div class="poll-results">
     <div class="poll-header">
-      <span>Abstimmungsergebnisse</span>
+      <span>Ergebnisse</span>
       <span>{{ totalVotes }} {{ totalVotes === 1 ? 'Stimme' : 'Stimmen' }}</span>
     </div>
 
@@ -70,6 +70,7 @@ const getRoundedPercentage = (percentage: number) => Math.round(getPercentage(pe
   font-weight: 700;
   margin-bottom: 24px;
   color: var(--secondary-color);
+  gap: 1rem;
 }
 
 .poll-option {
