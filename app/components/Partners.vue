@@ -20,11 +20,12 @@ import tdjwLogo from '../assets/logo_tdjw.png';
         name="Fakultät Informatik und Medien der HTWK Leipzig"
         link="https://fim.htwk-leipzig.de/"
       />
+      <PartnerCard
+      name="Sòley Catering"
+      image="/partners/logo_soley.png"
+      link="https://www.soleycatering.de/"
+      />
       <!-- TODO: add partners when known -->
-      <!-- <PartnerCard
-        name="Partner 03"
-        text="Platz für Logo & Namen"
-      /> -->
       <!-- <PartnerCard
         name="Partner 04"
         text="Platz für Logo & Namen"
