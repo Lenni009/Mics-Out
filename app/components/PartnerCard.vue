@@ -42,6 +42,7 @@ defineProps<{
 
     .partner-logo {
       max-width: 200px;
+      max-height: 100px;
       width: 100%;
     }
   }
