@@ -1,11 +1,12 @@
 import { getUserVoteStatus, getVoteDetails } from '#server/db/queries';
 import { cookies } from '#server/variables/cookies';
 import { errors } from '#server/variables/errors';
-import { voteDetailsSchema } from '#shared/types/voteDetails';
+import { idSchema } from '#server/schemas/voteId';
+import { voteDetailsSchema } from '#shared/schemas/voteDetails';
 
 export default defineEventHandler(async (event) => {
   const userId = getCookie(event, cookies.user) ?? '';
-  const { id: voteId } = await getValidatedRouterParams(event, Id.parse);
+  const { id: voteId } = await getValidatedRouterParams(event, idSchema.parse);
 
   // check that user is eligible and vote is open
   const [voteDetails, canUserVote] = await Promise.all([
