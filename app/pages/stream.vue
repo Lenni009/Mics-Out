@@ -4,19 +4,26 @@
       <PostIt>
         <h2 class="m-0 text-center">Livestream</h2>
       </PostIt>
-      <PostIt>
-        <div class="stream-components">
-          <YouTubeEmbed
-            class="stream"
-            src="https://www.youtube.com/embed/erg2bCBXs-4?si=p6svYk5pueJrmtR0&amp;controls=1&amp;autoplay=1&amp;loop=1&amp;mute=1&amp;playlist=erg2bCBXs-4"
-          />
-          <iframe
-            class="chat"
-            referrerpolicy="strict-origin-when-cross-origin"
-            src="https://www.youtube.com/live_chat?v=erg2bCBXs-4&amp;embed_domain=micsout.de"
-            title="YouTube Live Chat"
-          ></iframe>
+      <PostIt class="full-width">
+        <div class="stream-container">
+          <div class="stream">
+            <iframe
+              src="https://www.youtube.com/embed/erg2bCBXs-4?controls=1&autoplay=1&loop=1&mute=1&playlist=erg2bCBXs-4"
+              title="YouTube Stream"
+              allowfullscreen
+            ></iframe>
+          </div>
+
+          <div class="chat">
+            <iframe
+              referrerpolicy="strict-origin-when-cross-origin"
+              src="https://www.youtube.com/live_chat?v=erg2bCBXs-4&embed_domain=micsout.de"
+              title="YouTube Live Chat"
+            ></iframe>
+          </div>
         </div>
+      </PostIt>
+      <PostIt class="full-width">
         <Interaction />
       </PostIt>
     </main>
@@ -28,21 +35,34 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
+}
 
-  .stream-components {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-block-end: 1rem;
+.stream-container {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 1rem;
+}
 
-    .stream {
-      flex: 1;
-    }
+.stream {
+  aspect-ratio: 16 / 9;
+}
 
-    .chat {
-      max-width: 100%;
-      flex: 0.25;
-    }
+.stream,
+.chat {
+  iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+}
+
+@media (max-width: 1000px) {
+  .stream-container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chat {
+    height: 400px;
   }
 }
 </style>
