@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import fimLogo from '../assets/logo_fim.png';
+import soleyLogo from '../assets/logo_soley.png';
 import tdjwLogo from '../assets/logo_tdjw.png';
 </script>
 
@@ -20,11 +21,12 @@ import tdjwLogo from '../assets/logo_tdjw.png';
         name="Fakultät Informatik und Medien der HTWK Leipzig"
         link="https://fim.htwk-leipzig.de/"
       />
+      <PartnerCard
+      name="Sòley Catering"
+      :image="soleyLogo"
+      link="https://www.soleycatering.de/"
+      />
       <!-- TODO: add partners when known -->
-      <!-- <PartnerCard
-        name="Partner 03"
-        text="Platz für Logo & Namen"
-      /> -->
       <!-- <PartnerCard
         name="Partner 04"
         text="Platz für Logo & Namen"
