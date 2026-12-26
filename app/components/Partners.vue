@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import fimLogo from '../assets/logo_fim.png';
-import soleyLogo from '../assets/logo_soley.png';
-import tdjwLogo from '../assets/logo_tdjw.png';
+import { partners } from '~/variables/partners';
 </script>
 
 <template>
@@ -12,25 +10,12 @@ import tdjwLogo from '../assets/logo_tdjw.png';
     </div>
     <div class="partner-list">
       <PartnerCard
-        :image="tdjwLogo"
-        link="https://www.theaterderjungenweltleipzig.de/"
-        name="Theater der Jungen Welt"
+        v-for="{ name, link, image } in partners"
+        :image
+        :key="name"
+        :link
+        :name
       />
-      <PartnerCard
-        :image="fimLogo"
-        name="Fakultät Informatik und Medien der HTWK Leipzig"
-        link="https://fim.htwk-leipzig.de/"
-      />
-      <PartnerCard
-      name="Sòley Catering"
-      :image="soleyLogo"
-      link="https://www.soleycatering.de/"
-      />
-      <!-- TODO: add partners when known -->
-      <!-- <PartnerCard
-        name="Partner 04"
-        text="Platz für Logo & Namen"
-      /> -->
     </div>
   </section>
 </template>
