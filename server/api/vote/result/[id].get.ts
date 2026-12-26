@@ -1,9 +1,10 @@
 import { errors } from '#server/variables/errors';
 import { getVoteResult } from '#server/db/queries';
-import { voteResultSchema } from '#shared/types/voteResult';
+import { idSchema } from '#server/schemas/voteId';
+import { voteResultSchema } from '#shared/schemas/voteResult';
 
 export default defineEventHandler(async (event) => {
-  const { id: voteId } = await getValidatedRouterParams(event, Id.parse);
+  const { id: voteId } = await getValidatedRouterParams(event, idSchema.parse);
 
   const voteResult = await getVoteResult(voteId);
 
