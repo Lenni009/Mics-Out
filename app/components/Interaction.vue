@@ -11,7 +11,11 @@ const hasVoted = computed(() => data.value?.hasVoted ?? false);
 const showResult = computed(() => data.value?.showResult ?? false);
 
 const { data: voteData } = await getSpecificVoteData(voteId);
-const { data: voteResult } = await getSpecificVoteResult(voteId);
+const { data: voteResult, refresh: getVoteResult } = await getSpecificVoteResult(voteId);
+
+watchEffect(async () => {
+  if (showResult.value) await getVoteResult();
+});
 </script>
 
 <template>
