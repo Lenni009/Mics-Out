@@ -12,6 +12,12 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
 
+  icon: {
+    clientBundle: {
+      scan: true,
+    },
+  },
+
   routeRules: {
     '/_db': { redirect: `https://${process.env.PROJECT_DRIZZLE_URL_PROD}` },
   },
