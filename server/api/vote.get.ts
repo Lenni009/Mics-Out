@@ -1,10 +1,8 @@
+import { defineHandler, getSession } from 'nuxt/server';
 import { getCurrentVote, getUserVoteStatus } from '../db/queries';
-import { cookies } from '#server/variables/cookies';
 
-export default defineEventHandler(async (event) => {
-  const userId = getCookie(event, cookies.user) ?? '';
-
-  const currentVote = await getCurrentVote();
+export default defineHandler(async (event) => {
+  const [{ id: userId }, currentVote] = await Promise.all([getSession(event), getCurrentVote()]);
   const voteId = currentVote?.voteId ?? null;
   const showResult = currentVote?.showResult ?? false;
 
