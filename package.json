@@ -30,6 +30,8 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@iconify-json/bi": "^1.2.7",
+    "@iconify-json/material-symbols": "^1.2.103",
     "@types/node": "^26.6.12",
     "@vue.ts/complex-types": "^1.0.0-beta.13",
     "oxfmt": "^0.73.0",
