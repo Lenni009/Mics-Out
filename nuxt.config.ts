@@ -1,3 +1,6 @@
+import { apiKeySchema } from './server/schemas/apiKey';
+import { z } from 'zod';
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   modules: ['@vue.ts/complex-types/nuxt', '@vueuse/nuxt', '@nuxt/icon/module'],
@@ -53,6 +56,14 @@ export default defineNuxtConfig({
             "Es wird die letzte Show! Euch erwartet ein interaktiver Krimi mit einer einzigartigen Story und zielführenden Rätseln. Überführt mit uns den Täter online oder im Theater der Jungen Welt und werdet Teil von Mic's Out!",
         },
       ],
+    },
+  },
+
+  runtimeConfig: {
+    apiKey: apiKeySchema,
+    db: {
+      fileName: z.url(),
+      migrationsFolder: z.string().nonempty(),
     },
   },
 });
