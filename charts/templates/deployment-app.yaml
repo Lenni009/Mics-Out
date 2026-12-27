@@ -33,10 +33,14 @@ spec:
         - name: {{ .Chart.Name }}-app
           image: "{{ .Values.app.image.repository }}:{{ .Values.app.image.tag | default .Chart.AppVersion }}"
           env:
-            - name: DB_MIGRATIONS_FOLDER
+            - name: NUXT_DB_MIGRATIONS_FOLDER
               value: {{ .Values.app.env.dbMigrationsFolder }}
-            - name: DB_FILE_NAME
+            - name: NUXT_DB_FILE_NAME
               value: {{ .Values.app.env.dbFileName }}
+            - name: NUXT_APP_SECRET
+              value: {{ .Values.app.env.appSecret }}
+            - name: NUXT_API_KEY
+              value: {{ .Values.app.env.apiKey }}
 
           imagePullPolicy: {{ .Values.app.image.pullPolicy }}
           ports:

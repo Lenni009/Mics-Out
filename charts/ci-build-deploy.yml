@@ -43,6 +43,8 @@ package-helm-chart:
     - yq e -i '(.hosts.frontendwww // "default_value") = ("www." + env(PROJECT_URL_PROD))' "$VALUES_FILE"
     - yq e -i '(.hosts.drizzle // "default_value") = env(PROJECT_DRIZZLE_URL_PROD)' $VALUES_FILE
     - yq e -i '(.app.image.repository) = env(CI_REGISTRY_IMAGE)' $VALUES_FILE
+    - yq e -i '(.app.env.appSecret) = env(NUXT_APP_SECRET)' $VALUES_FILE
+    - yq e -i '(.app.env.apiKey) = env(NUXT_API_KEY)' $VALUES_FILE
     - yq e -i 'explode(.)' "$VALUES_FILE"
     - helm dependency update $CHARTS_DIR
     - helm package $CHARTS_DIR --destination ./

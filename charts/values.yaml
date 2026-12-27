@@ -35,6 +35,8 @@ app:
   env:
     dbMigrationsFolder: '/drizzle'
     dbFileName: 'file:/db/votes.db'
+    appSecret: 'PLACEHOLDER'
+    apiKey: 'PLACEHOLDER'
   persistence:
     enabled: true
     accessModes:
