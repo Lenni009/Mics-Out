@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import type { VoteDetailsSchema } from '#shared/types/voteDetails';
+import { getSpecificVoteData, submitVote } from '~/utils/api';
 import { characterImages } from '~/variables/characters';
-import { submitVote } from '~/utils/api';
 
-const props = defineProps<VoteDetailsSchema & { voteId: number }>();
+const props = defineProps<{ voteId: number }>();
 const emit = defineEmits(['vote']);
+
+const { data: voteData } = await getSpecificVoteData(props.voteId);
 
 const voteOption = ref<number>();
 
@@ -16,54 +17,55 @@ async function vote() {
   emit('vote');
 }
 
-function isProperCharacterName(name: string): name is keyof typeof characterImages {
-  return name in characterImages;
-}
-
+const isProperCharacterName = (name: string): name is keyof typeof characterImages => name in characterImages;
 const getImageFromName = (name: string) => (isProperCharacterName(name) ? characterImages[name] : name);
 </script>
 
 <template>
-  <p class="question text-bold">{{ question }}</p>
-  <div class="vote-options">
-    <label
-      v-for="{ optionId, optionText, optionImage } in options"
-      :class="{ 'is-selected': voteOption === optionId }"
-      :key="optionId"
-      class="vote-option"
+  <p v-if="!voteData">Abstimmung lädt...</p>
+
+  <template v-else>
+    <p class="question text-bold">{{ voteData.question }}</p>
+    <div class="vote-options">
+      <label
+        v-for="{ optionId, optionText, optionImage } in voteData.options"
+        :class="{ 'is-selected': voteOption === optionId }"
+        :key="optionId"
+        class="vote-option"
+      >
+        <input
+          v-model="voteOption"
+          :value="optionId"
+          name="suspect"
+          type="radio"
+        />
+
+        <div class="option-header">
+          <span class="option-text">{{ optionText }}</span>
+          <span class="selection-indicator">
+            <span></span>
+          </span>
+        </div>
+
+        <img
+          v-if="optionImage"
+          :src="getImageFromName(optionImage)"
+          alt="Foto der Person"
+          class="option-image"
+        />
+      </label>
+    </div>
+
+    <button
+      :disabled="!isVoteButtonClickable"
+      :inert="!isVoteButtonClickable"
+      type="button"
+      class="action-btn base-btn submit-btn"
+      @click="vote()"
     >
-      <input
-        v-model="voteOption"
-        :value="optionId"
-        name="suspect"
-        type="radio"
-      />
-
-      <div class="option-header">
-        <span class="option-text">{{ optionText }}</span>
-        <span class="selection-indicator">
-          <span></span>
-        </span>
-      </div>
-
-      <img
-        v-if="optionImage"
-        :src="getImageFromName(optionImage)"
-        alt="Foto der Person"
-        class="option-image"
-      />
-    </label>
-  </div>
-
-  <button
-    :disabled="!isVoteButtonClickable"
-    :inert="!isVoteButtonClickable"
-    type="button"
-    class="action-btn base-btn submit-btn"
-    @click="vote()"
-  >
-    Abschicken
-  </button>
+      Abschicken
+    </button>
+  </template>
 </template>
 
 <style scoped>

@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import type { VoteResultSchema } from '#shared/types/voteResult';
+import { getSpecificVoteResult } from '~/utils/api';
 
-const props = defineProps<VoteResultSchema>();
+const props = defineProps<{ voteId: number }>();
 
-const totalVotes = computed(() => props.options.reduce((sum, option) => sum + option.voteCount, 0));
+const { data: voteResult } = await getSpecificVoteResult(props.voteId);
+
+const totalVotes = computed(() => voteResult.value?.options.reduce((sum, option) => sum + option.voteCount, 0));
 
 function getPercentage(votes: number) {
   if (!totalVotes.value) return 0;
@@ -13,41 +15,45 @@ const getRoundedPercentage = (percentage: number) => Math.round(getPercentage(pe
 </script>
 
 <template>
-  <p class="question text-bold">{{ question }}</p>
-  <div class="poll-results">
-    <div class="poll-header">
-      <span>Ergebnisse</span>
-      <span>{{ totalVotes }} {{ totalVotes === 1 ? 'Stimme' : 'Stimmen' }}</span>
+  <p v-if="!voteResult">Ergebnisse laden...</p>
+
+  <template v-else>
+    <p class="question text-bold">{{ voteResult.question }}</p>
+    <div class="poll-results">
+      <div class="poll-header">
+        <span>Ergebnisse</span>
+        <span>{{ totalVotes }} {{ totalVotes === 1 ? 'Stimme' : 'Stimmen' }}</span>
+      </div>
+
+      <div
+        v-for="option in voteResult.options"
+        :key="option.optionId"
+        class="poll-option"
+      >
+        <div class="option-info">
+          <span class="option-text">
+            {{ option.optionText }}
+          </span>
+
+          <span class="option-percentage"> {{ getRoundedPercentage(option.voteCount) }}% </span>
+        </div>
+
+        <div class="progress-track">
+          <progress
+            :value="getPercentage(option.voteCount)"
+            max="100"
+          >
+            {{ getRoundedPercentage(option.voteCount) }}%
+          </progress>
+        </div>
+
+        <div class="option-votes">
+          {{ option.voteCount }}
+          {{ option.voteCount === 1 ? 'Stimme' : 'Stimmen' }}
+        </div>
+      </div>
     </div>
-
-    <div
-      v-for="option in options"
-      :key="option.optionId"
-      class="poll-option"
-    >
-      <div class="option-info">
-        <span class="option-text">
-          {{ option.optionText }}
-        </span>
-
-        <span class="option-percentage"> {{ getRoundedPercentage(option.voteCount) }}% </span>
-      </div>
-
-      <div class="progress-track">
-        <progress
-          :value="getPercentage(option.voteCount)"
-          max="100"
-        >
-          {{ getRoundedPercentage(option.voteCount) }}%
-        </progress>
-      </div>
-
-      <div class="option-votes">
-        {{ option.voteCount }}
-        {{ option.voteCount === 1 ? 'Stimme' : 'Stimmen' }}
-      </div>
-    </div>
-  </div>
+  </template>
 </template>
 
 <style scoped>
