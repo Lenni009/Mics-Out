@@ -1,4 +1,7 @@
 import * as schema from './schema';
 import { drizzle } from 'drizzle-orm/libsql';
 
-export const db = drizzle({ connection: process.env.DB_FILE_NAME ?? '', casing: 'snake_case', schema });
+const config = useRuntimeConfig();
+const dbFileName = config.db.fileName;
+
+export const db = drizzle({ connection: dbFileName ?? '', casing: 'snake_case', schema });
