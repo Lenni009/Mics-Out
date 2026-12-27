@@ -11,12 +11,12 @@ export async function getVoteData() {
   return { data, refresh };
 }
 
-export async function getSpecificVoteData(voteId: MaybeRefOrGetter<number>) {
-  const { data } = await useFetch(() => `/api/vote/${toValue(voteId)}`);
+export async function getSpecificVoteData(voteId: number) {
+  const { data } = await useFetch(`/api/vote/${voteId}`);
   return { data };
 }
 
-export async function getSpecificVoteResult(voteId: MaybeRefOrGetter<number>) {
-  const { data } = await useFetch(() => `/api/vote/result/${toValue(voteId)}`);
+export async function getSpecificVoteResult(voteId: number) {
+  const { data } = await useFetch(`/api/vote/result/${voteId}`);
   return { data };
 }
