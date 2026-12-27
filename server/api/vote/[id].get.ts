@@ -1,12 +1,14 @@
+import { defineHandler, getRouterParams, getSession } from 'nuxt/server';
 import { getUserVoteStatus, getVoteDetails } from '#server/db/queries';
-import { cookies } from '#server/variables/cookies';
 import { errors } from '#server/variables/errors';
 import { idSchema } from '#server/schemas/voteId';
 import { voteDetailsSchema } from '#shared/schemas/voteDetails';
 
-export default defineEventHandler(async (event) => {
-  const userId = getCookie(event, cookies.user) ?? '';
-  const { id: voteId } = await getValidatedRouterParams(event, idSchema.parse);
+export default defineHandler(async (event) => {
+  const session = await getSession(event);
+  const userId = session.id;
+
+  const { id: voteId } = idSchema.parse(getRouterParams(event));
 
   // check that user is eligible and vote is open
   const [voteDetails, canUserVote] = await Promise.all([

@@ -1,27 +1,25 @@
+import { defineHandler, getRouterParams, getSession, readValidatedBody } from 'nuxt/server';
 import { getUserVoteStatus, getVoteOpenStatus } from '#server/db/queries';
 import { idSchema, voteOptionSchema } from '#server/schemas/voteId';
 import { addUser } from '../../db/inserts';
 import { addVote } from '../../db/updates';
-import { cookies } from '#server/variables/cookies';
 import { errors } from '#server/variables/errors';
 
-export default defineEventHandler(async (event) => {
-  const userId = getCookie(event, cookies.user) ?? crypto.randomUUID();
-
-  const [{ id: voteId }, { voteOption }] = await Promise.all([
-    getValidatedRouterParams(event, idSchema.parse),
-    readValidatedBody(event, voteOptionSchema.parse),
-    addUser(userId),
+export default defineHandler(async (event) => {
+  const [{ id: userId }, { voteOption }] = await Promise.all([
+    getSession(event),
+    readValidatedBody(event, voteOptionSchema),
   ]);
 
-  setCookie(event, cookies.user, userId, {
-    httpOnly: true,
-    secure: true,
-    sameSite: 'lax',
-  });
+  const { id: voteId } = idSchema.parse(getRouterParams(event));
 
-  // check that user is eligible and vote is open
-  const [canUserVote, isVoteOpen] = await Promise.all([getUserVoteStatus(userId, voteId), getVoteOpenStatus(voteId)]);
+  const [canUserVote, isVoteOpen] = await Promise.all([
+    // check that user is eligible and vote is open
+    getUserVoteStatus(userId, voteId),
+    getVoteOpenStatus(voteId),
+    // add user to db
+    addUser(userId),
+  ]);
 
   if (!canUserVote || !isVoteOpen) throw errors.forbidden;
 

@@ -1,10 +1,11 @@
+import { defineHandler, getRouterParams } from 'nuxt/server';
 import { errors } from '#server/variables/errors';
 import { getVoteResult } from '#server/db/queries';
 import { idSchema } from '#server/schemas/voteId';
 import { voteResultSchema } from '#shared/schemas/voteResult';
 
-export default defineEventHandler(async (event) => {
-  const { id: voteId } = await getValidatedRouterParams(event, idSchema.parse);
+export default defineHandler(async (event) => {
+  const { id: voteId } = idSchema.parse(getRouterParams(event));
 
   const voteResult = await getVoteResult(voteId);
 
