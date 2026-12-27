@@ -101,15 +101,30 @@ const getRoundedPercentage = (percentage: number) => Math.round(getPercentage(pe
 }
 
 progress {
+  --border-radius: 20px;
+  --fill-color: var(--primary-color);
+  --transition: width var(--transition-duration);
+  appearance: none;
   width: 100%;
   border: none;
-  border-radius: 20px;
-  background: var(--light-color-hover);
 
-  &::-webkit-progress-value,
+  &,
+  &::-webkit-progress-bar {
+    border-radius: var(--border-radius);
+    background: var(--light-color-hover);
+  }
+
+  /* these MUST be separate, otherwise the webkit selector won't work for Chromium */
+  &::-webkit-progress-value {
+    border-radius: var(--border-radius);
+    background: var(--fill-color);
+    transition: var(--transition);
+  }
+
   &::-moz-progress-bar {
-    background: var(--primary-color);
-    transition: width var(--transition-duration);
+    border-radius: var(--border-radius);
+    background: var(--fill-color);
+    transition: var(--transition);
   }
 }
 
