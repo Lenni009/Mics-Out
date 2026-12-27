@@ -10,6 +10,7 @@
           Löst mit uns am 21. Januar 2027 unseren spannenden Fall bei "Mic's Out", dem interaktiven Krimi! Karten für
           die Veranstaltung im Theater der Jungen Welt gibt es hier:
           <NuxtLink
+            class="ticket-link"
             href="https://www.theaterderjungenweltleipzig.de/spielplan/spielplan/detail/mics-out-die-letzte-show"
             target="_blank"
             external
@@ -53,6 +54,10 @@
 </template>
 
 <style scoped>
+.ticket-link {
+  overflow-wrap: anywhere;
+}
+
 .info-wrapper {
   display: flex;
   flex-direction: column;
