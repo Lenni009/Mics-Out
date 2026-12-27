@@ -19,6 +19,12 @@ export default defineNuxtConfig({
     routes: ['/', '/info', '/story', '/about', '/imprint', '/privacy'],
   },
 
+  vite: {
+    build: {
+      cssCodeSplit: false,
+    },
+  },
+
   app: {
     head: {
       title: "Mic's Out",
