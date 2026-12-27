@@ -15,6 +15,10 @@ Make sure to install dependencies:
 npm install
 ```
 
+Create a `.env.local` file next to the `.env.example` file.
+
+Copy the contents from `.env.example` to `.env.local` and fill the variables with your own values.
+
 ## Development Server
 
 Start the development server on `http://localhost:3000`:
