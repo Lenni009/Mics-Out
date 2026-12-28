@@ -59,7 +59,7 @@ definePageMeta({
       <img
         alt="Fachschaftsrat Informatik und Medien Logo"
         class="fsr-logo"
-        src="../assets/Logo_FSRIM_Transparent.png"
+        src="/Logo_FSRIM_Transparent.png"
       />
     </a>
   </footer>
