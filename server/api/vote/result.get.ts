@@ -1,6 +1,6 @@
 // this route is intended to be queried by vMix to populate stream graphics
 
-import { defineHandler, getValidatedQuery } from 'nuxt/server';
+import { defineHandler, getValidatedQuery, useRuntimeConfig } from 'nuxt/server';
 import { getCurrentVote, getVoteResult } from '../../db/queries';
 import { apiKeyQueryParamSchema } from '../../schemas/apiKey';
 import { errors } from '../../variables/errors';
