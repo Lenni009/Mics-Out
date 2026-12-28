@@ -28,6 +28,8 @@ export default defineNuxtConfig({
     routes: ['/', '/info', '/story', '/about', '/imprint', '/privacy'],
   },
 
+  nitroLegacy: false,
+
   vite: {
     build: {
       cssCodeSplit: false,
