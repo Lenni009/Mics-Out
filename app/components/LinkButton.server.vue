@@ -22,6 +22,7 @@ const props = defineProps<
     <Icon
       v-if="icon"
       :name="icon"
+      mode="svg"
     />
   </NuxtLink>
 </template>
