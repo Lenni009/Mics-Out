@@ -1,4 +1,4 @@
-import { apiKeySchema } from './server/schemas/apiKey';
+import { apiKeySchema } from './server/schemas/apiKey.ts';
 import { z } from 'zod';
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
@@ -29,6 +29,9 @@ export default defineNuxtConfig({
   },
 
   nitroLegacy: false,
+  future: {
+    compatibilityVersion: 5,
+  },
 
   vite: {
     build: {

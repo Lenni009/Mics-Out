@@ -1,3 +1,5 @@
+import { createError } from 'nuxt/server';
+
 // this is kinda horrible regarding code duplication, but I couldn't work with TS to programmatically construct this object for some reason
 export const errors = {
   badRequest: createError({
