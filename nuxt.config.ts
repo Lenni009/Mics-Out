@@ -19,7 +19,6 @@ export default defineNuxtConfig({
     clientBundle: {
       scan: true,
     },
-    mode: 'svg',
   },
 
   routeRules: {
