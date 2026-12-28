@@ -1,3 +1,8 @@
+<script setup lang="ts">
+import fimLogo from '../assets/logo_fim.png';
+import tdjwLogo from '../assets/logo_tdjw.png';
+</script>
+
 <template>
   <section class="container">
     <div class="text-center">
@@ -6,12 +11,12 @@
     </div>
     <div class="partner-list">
       <PartnerCard
-        image="/partners/logo_tdjw.png"
+        :image="tdjwLogo"
         link="https://www.theaterderjungenweltleipzig.de/"
         name="Theater der Jungen Welt"
       />
       <PartnerCard
-        image="/partners/logo_fim.png"
+        :image="fimLogo"
         name="Fakultät Informatik und Medien der HTWK Leipzig"
         link="https://fim.htwk-leipzig.de/"
       />

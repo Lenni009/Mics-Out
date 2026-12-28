@@ -4,11 +4,8 @@
       <PostIt>
         <h2 class="m-0 text-center">Livestream</h2>
       </PostIt>
-      <PostIt full-width>
-        <div
-          class="stream-container"
-          hydrate-never
-        >
+      <PostIt class="full-width">
+        <div class="stream-container">
           <div class="stream">
             <YouTubeEmbed src="https://www.youtube.com/embed/erg2bCBXs-4" />
           </div>
@@ -22,9 +19,9 @@
           </div>
         </div>
       </PostIt>
-      <Card full-width>
+      <PostIt class="full-width">
         <Interaction />
-      </Card>
+      </PostIt>
     </main>
   </CorkBackground>
 </template>
