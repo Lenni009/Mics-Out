@@ -1,5 +1,14 @@
+<script setup lang="ts">
+defineProps<{
+  fullWidth?: boolean;
+}>();
+</script>
+
 <template>
-  <div class="card-wrapper">
+  <div
+    :class="{ 'full-width': fullWidth }"
+    class="card-wrapper"
+  >
     <slot></slot>
   </div>
 </template>

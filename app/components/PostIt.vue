@@ -1,5 +1,11 @@
+<script setup lang="ts">
+defineProps<{
+  fullWidth?: boolean;
+}>();
+</script>
+
 <template>
-  <Card>
+  <Card :full-width>
     <div class="tape-container">
       <div class="tape-wrapper">
         <div class="tape"></div>

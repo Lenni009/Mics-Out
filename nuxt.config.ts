@@ -55,7 +55,16 @@ export default defineNuxtConfig({
       ],
       meta: [
         { name: 'apple-mobile-web-app-title', content: "Mic's Out" },
-        { property: 'og:image', content: '/web-app-manifest-512x512.png' },
+        { property: 'og:title', content: "Mic's Out" },
+        { property: 'og:image', content: `https://${process.env.PROJECT_URL_PROD}/web-app-manifest-512x512.png` },
+        { property: 'og:image:width', content: '512' },
+        { property: 'og:image:height', content: '512' },
+        {
+          property: 'og:description',
+          content:
+            "Es wird die letzte Show! Euch erwartet ein interaktiver Krimi mit einer einzigartigen Story und zielführenden Rätseln. Überführt mit uns den Täter online oder im Theater der Jungen Welt und werdet Teil von Mic's Out!",
+        },
+
         {
           name: 'description',
           content:
