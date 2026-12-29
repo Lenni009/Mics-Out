@@ -1,3 +1,176 @@
+<script setup lang="ts">
+const { data: votes, refresh } = useFetch('/api/admin/votes');
+
+const activeVoteId = ref<number>();
+const showOptions = ref<number>();
+
+const editVote = ref<Vote>();
+
+const actionTimeout = 3000; // 3 seconds between actions to allow clients to get new data
+const { start, isPending } = useTimeout(actionTimeout, { controls: true });
+
+function getMode(vote: Vote) {
+  if (!vote.isOpen && !vote.showResult) return 'Inaktiv';
+  if (vote.showResult) return 'Ergebnisse';
+  return 'Abstimmung';
+}
+
+type VoteMode = 'inactive' | 'open' | 'results';
+
+async function changeVoteMode(vote: Vote, newMode: VoteMode) {
+  if (isPending.value) return;
+  start();
+  switch (newMode) {
+    case 'inactive':
+      setVoteInactive(vote);
+      break;
+    case 'open':
+      setVoteActive(vote);
+      break;
+    case 'results':
+      setVoteShowResults(vote);
+      break;
+  }
+  await refresh();
+}
+
+function setVoteActive(vote: Vote) {
+  activeVoteId.value = vote.voteId;
+  vote.isOpen = true;
+  vote.showResult = false;
+}
+
+function setVoteShowResults(vote: Vote) {
+  activeVoteId.value = vote.voteId;
+  vote.isOpen = false;
+  vote.showResult = true;
+}
+
+function setVoteInactive(vote: Vote) {
+  activeVoteId.value = undefined;
+  vote.isOpen = false;
+  vote.showResult = false;
+}
+
+function toggleOptions(voteId: number) {
+  showOptions.value = showOptions.value === voteId ? undefined : voteId;
+}
+</script>
+
 <template>
-  <p>hello world</p>
+  <main class="container">
+    <table class="vote-table">
+      <!-- header -->
+      <thead>
+        <tr>
+          <th class="text-bold">ID</th>
+          <th class="text-bold">Frage</th>
+          <th class="text-bold">Status</th>
+          <th class="text-bold">Status ändern</th>
+          <th class="text-bold">Optionen</th>
+        </tr>
+      </thead>
+
+      <!-- body -->
+      <tbody>
+        <template
+          v-for="vote in votes"
+          :key="vote.voteId"
+        >
+          <tr :class="{ active: activeVoteId === vote.voteId }">
+            <td>{{ vote.voteId }}</td>
+            <td>{{ vote.question }}</td>
+            <td>{{ getMode(vote) }}</td>
+            <td>
+              <template v-if="!activeVoteId || activeVoteId === vote.voteId">
+                <button
+                  v-if="!vote.isOpen && !vote.showResult"
+                  :disabled="isPending"
+                  @click="changeVoteMode(vote, 'open')"
+                >
+                  Abstimmung starten
+                </button>
+                <button
+                  v-else-if="vote.isOpen"
+                  :disabled="isPending"
+                  @click="changeVoteMode(vote, 'results')"
+                >
+                  Abstimmung beenden
+                </button>
+                <button
+                  v-else
+                  :disabled="isPending"
+                  @click="changeVoteMode(vote, 'inactive')"
+                >
+                  Abstimmung verstecken
+                </button>
+              </template>
+            </td>
+
+            <td>
+              <button @click="toggleOptions(vote.voteId)">
+                {{ showOptions === vote.voteId ? 'Zuklappen' : 'Aufklappen' }}
+              </button>
+              <button
+                v-if="activeVoteId !== vote.voteId"
+                @click="editVote = vote"
+              >
+                Bearbeiten
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td
+              v-if="showOptions === vote.voteId"
+              colspan="5"
+            >
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Text</th>
+                    <th>Bild</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    v-for="option in vote.options"
+                    :key="option.optionId"
+                  >
+                    <td>{{ option.optionId }}</td>
+                    <td>{{ option.optionText }}</td>
+                    <td>{{ option.optionImage }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </td>
+          </tr>
+        </template>
+      </tbody>
+    </table>
+
+    <VoteEditor
+      v-if="editVote && activeVoteId !== editVote.voteId"
+      :vote="editVote"
+      @close="editVote = undefined"
+    />
+  </main>
 </template>
+
+<style scoped>
+table {
+  width: 100%;
+  border-collapse: collapse;
+
+  .active {
+    background-color: var(--light-color-hover);
+  }
+
+  th,
+  td {
+    text-align: left;
+    border: 1px solid var(--dark-color);
+    padding: 0.25rem;
+  }
+}
+</style>
