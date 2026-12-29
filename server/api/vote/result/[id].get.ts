@@ -1,13 +1,13 @@
 import { defineHandler, getRouterParams } from 'nuxt/server';
+import { cachedVoteResult } from '#server/utils/cache';
 import { errors } from '#server/variables/errors';
-import { getVoteResult } from '#server/db/queries';
 import { idSchema } from '#server/schemas/voteId';
 import { voteResultSchema } from '#shared/schemas/voteResult';
 
 export default defineHandler(async (event) => {
   const { id: voteId } = idSchema.parse(getRouterParams(event));
 
-  const voteResult = await getVoteResult(voteId);
+  const voteResult = await cachedVoteResult(voteId);
 
   const firstRowOfResult = voteResult.at(0);
   if (!firstRowOfResult?.showResult) throw errors.notFound;
