@@ -1,7 +1,6 @@
-import { voteOptionSchema } from './voteDetails';
+import { voteDetailsSchema, voteOptionSchema } from './voteDetails';
 import { z } from 'zod';
 
-export const voteResultSchema = z.object({
-  question: z.string(),
+export const voteResultSchema = voteDetailsSchema.safeExtend({
   options: voteOptionSchema.safeExtend({ voteCount: z.int().nonnegative() }).array(),
 });
