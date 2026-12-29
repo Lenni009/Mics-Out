@@ -82,3 +82,8 @@ export async function getAllVoteData() {
     .leftJoin(voteOptions, eq(votes.voteId, voteOptions.voteId));
   return result;
 }
+
+export async function getVotesWithBallots() {
+  const result = await db.select({ voteId: ballots.voteId }).from(ballots).groupBy(ballots.voteId);
+  return result;
+}
