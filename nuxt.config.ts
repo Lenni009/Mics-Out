@@ -75,6 +75,7 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     apiKey: apiKeySchema,
+    basicAuthPassword: z.string().nonempty(),
     db: {
       fileName: z.url(),
       migrationsFolder: z.string().nonempty(),
