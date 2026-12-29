@@ -66,3 +66,19 @@ export async function getVoteResult(voteId: number) {
     .groupBy(votes.question, voteOptions.optionId, voteOptions.optionText, voteOptions.optionImage);
   return result;
 }
+
+export async function getAllVoteData() {
+  const result = await db
+    .select({
+      voteId: votes.voteId,
+      isOpen: votes.isOpen,
+      showResult: votes.showResult,
+      question: votes.question,
+      optionId: voteOptions.optionId,
+      optionText: voteOptions.optionText,
+      optionImage: voteOptions.optionImage,
+    })
+    .from(votes)
+    .leftJoin(voteOptions, eq(votes.voteId, voteOptions.voteId));
+  return result;
+}
