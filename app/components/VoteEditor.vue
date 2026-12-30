@@ -1,16 +1,51 @@
 <script setup lang="ts">
+import { createVoteOptions, deleteVoteOptions, updateVote, updateVoteOptions } from '~/utils/api';
+
 const props = defineProps<{
   vote: Vote;
 }>();
-const emit = defineEmits(['close']);
+const emit = defineEmits(['close', 'save']);
 
 const { cloned: editableVote } = useCloned(props.vote);
 
+const voteId = computed(() => props.vote.voteId);
+
+const removedOptions = ref<number[]>([]);
+const addedOptions = ref<{ optionId: string; optionText: string; optionImage: string | null }[]>([]);
+
 async function saveEdits() {
-  const question = '';
-  const changedOptions = [];
-  const removedOptions = [];
-  const addedOptions = [];
+  const requests: Promise<unknown>[] = [];
+
+  const newQuestion = editableVote.value.question;
+  if (props.vote.question !== newQuestion) requests.push(updateVote(voteId.value, newQuestion));
+
+  const changedOptions = editableVote.value.options.filter(({ optionId, optionImage, optionText }) => {
+    const originalOption = props.vote.options.find((item) => item.optionId === optionId);
+    return originalOption?.optionImage !== optionImage || originalOption.optionText !== optionText;
+  });
+
+  if (changedOptions.length) requests.push(updateVoteOptions(changedOptions));
+  if (removedOptions.value.length) requests.push(deleteVoteOptions(removedOptions.value));
+  if (addedOptions.value.length) requests.push(createVoteOptions(voteId.value, addedOptions.value));
+
+  await Promise.all(requests);
+  emit('save');
+}
+
+function removeOption(optionId: number) {
+  removedOptions.value.push(optionId);
+}
+
+function addOption() {
+  addedOptions.value.push({
+    optionId: useId(),
+    optionText: '',
+    optionImage: null,
+  });
+}
+
+function removeNewOption(optionIdToRemove: string) {
+  addedOptions.value = addedOptions.value.filter(({ optionId }) => optionId !== optionIdToRemove);
 }
 </script>
 
@@ -33,21 +68,44 @@ async function saveEdits() {
   >
     <span>{{ option.optionId }}</span>
     <label>
-      <span>Bild</span>
+      <span>Text</span>
       <input
         :value="option.optionText"
         type="text"
       />
     </label>
     <label>
-      <span>Text</span>
+      <span>Bild</span>
       <input
         :value="option.optionImage"
         type="text"
       />
     </label>
-    <button>Option löschen</button>
+    <button @click="removeOption(option.optionId)">Option löschen</button>
   </div>
-  <button>Option hinzufügen</button>
+
+  <p>Neue Optionen</p>
+  <div
+    v-for="option in addedOptions"
+    :key="option.optionId"
+  >
+    <span>{{ option.optionId }}</span>
+    <label>
+      <span>Text</span>
+      <input
+        :value="option.optionText"
+        type="text"
+      />
+    </label>
+    <label>
+      <span>Bild</span>
+      <input
+        :value="option.optionImage"
+        type="text"
+      />
+    </label>
+    <button @click="removeNewOption(option.optionId)">Option löschen</button>
+  </div>
+  <button @click="addOption()">Option hinzufügen</button>
   <button @click="saveEdits()">Speichern</button>
 </template>
