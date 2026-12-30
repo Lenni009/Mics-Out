@@ -11,6 +11,10 @@ const { cloned: editableVote } = useCloned(props.vote);
 const voteId = computed(() => props.vote.voteId);
 
 const removedOptions = ref<number[]>([]);
+const renderOptions = computed(() =>
+  editableVote.value.options.filter((item) => !removedOptions.value.includes(item.optionId)),
+);
+
 const addedOptions = ref<{ optionId: string; optionText: string; optionImage: string | null }[]>([]);
 
 async function saveEdits() {
@@ -69,7 +73,7 @@ async function requestVoteDeletion() {
   </label>
   <p>Optionen</p>
   <div
-    v-for="option in editableVote.options"
+    v-for="option in renderOptions"
     :key="option.optionId"
   >
     <span>{{ option.optionId }}</span>
