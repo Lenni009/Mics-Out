@@ -10,9 +10,11 @@ const actionTimeout = 3000; // 3 seconds between actions to allow clients to get
 const { start, isPending } = useTimeout(actionTimeout, { controls: true });
 
 function getMode(vote: Vote) {
-  if (!vote.isOpen && !vote.showResult) return 'Inaktiv';
-  if (vote.showResult) return 'Ergebnisse';
-  return 'Abstimmung';
+  if (!vote.isOpen && !vote.showResult) {
+    return vote.hasStarted ? 'Beendet' : 'Inaktiv';
+  }
+
+  return vote.showResult ? 'Ergebnisse' : 'Abstimmung';
 }
 
 type VoteMode = 'inactive' | 'open' | 'results';
@@ -31,7 +33,7 @@ async function changeVoteMode(vote: Vote, newMode: VoteMode) {
       setVoteShowResults(vote);
       break;
   }
-  await refresh();
+  // await refresh();
 }
 
 function setVoteActive(vote: Vote) {
@@ -77,14 +79,14 @@ function toggleOptions(voteId: number) {
           v-for="vote in votes"
           :key="vote.voteId"
         >
-          <tr :class="{ active: activeVoteId === vote.voteId }">
+          <tr :class="{ active: activeVoteId === vote.voteId, started: vote.hasStarted }">
             <td>{{ vote.voteId }}</td>
             <td>{{ vote.question }}</td>
             <td>{{ getMode(vote) }}</td>
             <td>
               <template v-if="!activeVoteId || activeVoteId === vote.voteId">
                 <button
-                  v-if="!vote.isOpen && !vote.showResult"
+                  v-if="!vote.isOpen && !vote.showResult && !vote.hasStarted"
                   :disabled="isPending"
                   @click="changeVoteMode(vote, 'open')"
                 >
@@ -98,7 +100,7 @@ function toggleOptions(voteId: number) {
                   Abstimmung beenden
                 </button>
                 <button
-                  v-else
+                  v-else-if="vote.showResult"
                   :disabled="isPending"
                   @click="changeVoteMode(vote, 'inactive')"
                 >
@@ -112,7 +114,7 @@ function toggleOptions(voteId: number) {
                 {{ showOptions === vote.voteId ? 'Zuklappen' : 'Aufklappen' }}
               </button>
               <button
-                v-if="activeVoteId !== vote.voteId"
+                v-if="activeVoteId !== vote.voteId && !vote.hasStarted"
                 @click="editVote = vote"
               >
                 Bearbeiten
@@ -164,6 +166,10 @@ table {
 
   .active {
     background-color: var(--light-color-hover);
+  }
+
+  .started:not(.active) {
+    background-color: lightgreen;
   }
 
   th,
