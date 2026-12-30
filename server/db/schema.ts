@@ -5,6 +5,7 @@ export const votes = sqliteTable('votes', {
   isOpen: integer({ mode: 'boolean' }).notNull().default(false),
   showResult: integer({ mode: 'boolean' }).notNull().default(false),
   question: text().notNull(),
+  isDeleted: integer({ mode: 'boolean' }).notNull().default(false),
 });
 
 export const users = sqliteTable('users', {
@@ -18,6 +19,7 @@ export const voteOptions = sqliteTable('vote_options', {
     .references(() => votes.voteId),
   optionText: text().notNull(),
   optionImage: text(),
+  isDeleted: integer({ mode: 'boolean' }).notNull().default(false),
 });
 
 export const ballots = sqliteTable(
