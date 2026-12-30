@@ -5,7 +5,8 @@ import { voteOptionSchema } from '#shared/schemas/voteDetails';
 
 export default defineHandler(async (event) => {
   const { id: voteId } = idSchema.parse(getRouterParams(event));
-  const option = await readValidatedBody(event, voteOptionSchema.omit({ optionId: true }));
+  const options = await readValidatedBody(event, voteOptionSchema.omit({ optionId: true }).array());
 
-  await addVoteOption(voteId, option);
+  const promises = options.map((option) => addVoteOption(voteId, option));
+  await Promise.all(promises);
 });

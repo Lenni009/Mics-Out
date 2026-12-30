@@ -33,10 +33,10 @@ export async function createVote(question: string) {
   });
 }
 
-export async function createVoteOption(voteId: number, optionText: string, optionImage: string | null) {
+export async function createVoteOptions(voteId: number, options: { optionText: string; optionImage: string | null }[]) {
   await $fetch(`/api/admin/${voteId}/option`, {
     method: 'POST',
-    body: { optionText, optionImage },
+    body: options,
   });
 }
 
@@ -46,9 +46,10 @@ export async function deleteVote(voteId: number) {
   });
 }
 
-export async function deleteVoteOption(optionId: number) {
-  await $fetch(`/api/admin/${optionId}/option`, {
+export async function deleteVoteOptions(optionIds: number[]) {
+  await $fetch(`/api/admin/option`, {
     method: 'DELETE',
+    body: optionIds,
   });
 }
 
@@ -66,9 +67,11 @@ export async function updateVote(voteId: number, question: string) {
   });
 }
 
-export async function updateVoteOption(optionId: number, optionText: string, optionImage: string | null) {
-  await $fetch(`/api/admin/${optionId}/option`, {
+export async function updateVoteOptions(
+  options: { optionId: number; optionText: string; optionImage: string | null }[],
+) {
+  await $fetch(`/api/admin/option`, {
     method: 'PATCH',
-    body: { optionText, optionImage },
+    body: options,
   });
 }
