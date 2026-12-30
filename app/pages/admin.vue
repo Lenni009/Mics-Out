@@ -1,5 +1,7 @@
 <script setup lang="ts">
-const { data: votes, refresh } = useFetch('/api/admin/votes');
+import { getAllVoteData, updateVoteStatus } from '~/utils/api';
+
+const { data: votes, refresh } = await getAllVoteData();
 
 const activeVoteId = ref<number>();
 const showOptions = ref<number>();
@@ -33,7 +35,8 @@ async function changeVoteMode(vote: Vote, newMode: VoteMode) {
       setVoteShowResults(vote);
       break;
   }
-  // await refresh();
+  await updateVoteStatus(vote.voteId, vote.isOpen, vote.showResult);
+  await refresh();
 }
 
 function setVoteActive(vote: Vote) {
