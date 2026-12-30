@@ -13,6 +13,6 @@ export async function addVote(question: string) {
   await db.insert(votes).values({ question });
 }
 
-export async function addVoteOption(voteId: number, option: { text: string; image?: string }) {
-  await db.insert(voteOptions).values({ voteId, optionText: option.text, optionImage: option.image ?? null });
+export async function addVoteOption(voteId: number, option: { optionText: string; optionImage: string | null }) {
+  await db.insert(voteOptions).values({ voteId, ...option });
 }

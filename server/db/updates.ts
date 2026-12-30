@@ -2,8 +2,8 @@ import { voteOptions, votes } from './schema';
 import { db } from './db';
 import { eq } from 'drizzle-orm';
 
-export async function setVoteStatus(voteId: number, isOpen: boolean, showResult: boolean) {
-  await db.update(votes).set({ isOpen, showResult }).where(eq(votes.voteId, voteId));
+export async function setVoteStatus(voteId: number, status: { isOpen: boolean; showResult: boolean }) {
+  await db.update(votes).set(status).where(eq(votes.voteId, voteId));
 }
 
 export async function setVoteQuestion(voteId: number, question: string) {
