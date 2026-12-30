@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { createVoteOptions, deleteVoteOptions, updateVote, updateVoteOptions } from '~/utils/api';
+import { createVoteOptions, deleteVote, deleteVoteOptions, updateVote, updateVoteOptions } from '~/utils/api';
 
 const props = defineProps<{
   vote: Vote;
@@ -53,6 +53,7 @@ function removeNewOption(optionIdToRemove: string) {
   <div class="editor-header">
     <p class="text-bold">ID Bearbeiten: {{ editableVote.voteId }}</p>
     <button @click="emit('close')">Schließen</button>
+    <button @click="deleteVote(voteId)">Abstimmung löschen</button>
   </div>
   <label>
     <span>Frage</span>
