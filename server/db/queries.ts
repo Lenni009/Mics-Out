@@ -24,7 +24,7 @@ export async function getCurrentVote() {
   const result = await db
     .select({ voteId: votes.voteId, showResult: votes.showResult })
     .from(votes)
-    .where(and(or(eq(votes.isOpen, true), eq(votes.showResult, true), eq(votes.isDeleted, false))))
+    .where(and(or(eq(votes.isOpen, true), eq(votes.showResult, true)), eq(votes.isDeleted, false)))
     .orderBy(desc(votes.voteId))
     .limit(1);
   return result.at(0);
