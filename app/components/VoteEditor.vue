@@ -55,6 +55,7 @@ function removeNewOption(optionIdToRemove: string) {
 async function requestVoteDeletion() {
   await deleteVote(voteId.value);
   emit('save');
+  emit('close');
 }
 </script>
 
