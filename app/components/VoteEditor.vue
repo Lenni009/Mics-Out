@@ -47,13 +47,18 @@ function addOption() {
 function removeNewOption(optionIdToRemove: string) {
   addedOptions.value = addedOptions.value.filter(({ optionId }) => optionId !== optionIdToRemove);
 }
+
+async function requestVoteDeletion() {
+  await deleteVote(voteId.value);
+  emit('save');
+}
 </script>
 
 <template>
   <div class="editor-header">
     <p class="text-bold">ID Bearbeiten: {{ editableVote.voteId }}</p>
     <button @click="emit('close')">Schließen</button>
-    <button @click="deleteVote(voteId)">Abstimmung löschen</button>
+    <button @click="requestVoteDeletion()">Abstimmung löschen</button>
   </div>
   <label>
     <span>Frage</span>

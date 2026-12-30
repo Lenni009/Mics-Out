@@ -158,6 +158,7 @@ function toggleOptions(voteId: number) {
       v-if="editVote && activeVoteId !== editVote.voteId"
       :vote="editVote"
       @close="editVote = undefined"
+      @save="refresh()"
     />
   </main>
 </template>
