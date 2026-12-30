@@ -63,7 +63,7 @@ async function requestVoteDeletion() {
   <label>
     <span>Frage</span>
     <input
-      :value="editableVote.question"
+      v-model="editableVote.question"
       type="text"
     />
   </label>
@@ -76,14 +76,14 @@ async function requestVoteDeletion() {
     <label>
       <span>Text</span>
       <input
-        :value="option.optionText"
+        v-model="option.optionText"
         type="text"
       />
     </label>
     <label>
       <span>Bild</span>
       <input
-        :value="option.optionImage"
+        v-model="option.optionImage"
         type="text"
       />
     </label>
@@ -99,14 +99,14 @@ async function requestVoteDeletion() {
     <label>
       <span>Text</span>
       <input
-        :value="option.optionText"
+        v-model="option.optionText"
         type="text"
       />
     </label>
     <label>
       <span>Bild</span>
       <input
-        :value="option.optionImage"
+        v-model="option.optionImage"
         type="text"
       />
     </label>
