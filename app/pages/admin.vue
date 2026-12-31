@@ -65,11 +65,11 @@ function toggleOptions(voteId: number) {
       <!-- header -->
       <thead>
         <tr>
-          <th class="text-bold">ID</th>
-          <th class="text-bold">Frage</th>
-          <th class="text-bold">Status</th>
-          <th class="text-bold">Status ändern</th>
-          <th class="text-bold">Optionen</th>
+          <th>ID</th>
+          <th>Frage</th>
+          <th>Status</th>
+          <th>Status ändern</th>
+          <th>Optionen</th>
         </tr>
       </thead>
 
