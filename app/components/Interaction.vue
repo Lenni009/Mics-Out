@@ -10,15 +10,15 @@ useTimeoutPoll(refresh, refreshInterval);
 <template>
   <p v-if="!data?.voteId">Gerade läuft keine Abstimmung</p>
 
+  <VoteResult
+    v-else-if="data.showResult"
+    :vote-id="data.voteId"
+  />
+
   <Vote
     v-else-if="!data.hasVoted"
     :vote-id="data.voteId"
     @vote="refresh()"
-  />
-
-  <VoteResult
-    v-else-if="data.showResult"
-    :vote-id="data.voteId"
   />
 
   <p v-else-if="!data.showResult && data.hasVoted">Du hast erfolgreich abgestimmt!</p>
