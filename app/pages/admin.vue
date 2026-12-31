@@ -3,7 +3,7 @@ import { getAllVoteData, updateVoteStatus } from '~/utils/api';
 
 const { data: votes, refresh } = await getAllVoteData();
 
-const activeVoteId = ref<number>();
+const activeVoteId = computed(() => votes.value?.find((item) => item.isOpen || item.showResult)?.voteId);
 const showOptions = ref<number>();
 
 const editVote = ref<Vote>();
@@ -40,19 +40,16 @@ async function changeVoteMode(vote: Vote, newMode: VoteMode) {
 }
 
 function setVoteActive(vote: Vote) {
-  activeVoteId.value = vote.voteId;
   vote.isOpen = true;
   vote.showResult = false;
 }
 
 function setVoteShowResults(vote: Vote) {
-  activeVoteId.value = vote.voteId;
   vote.isOpen = false;
   vote.showResult = true;
 }
 
 function setVoteInactive(vote: Vote) {
-  activeVoteId.value = undefined;
   vote.isOpen = false;
   vote.showResult = false;
 }
