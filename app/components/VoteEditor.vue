@@ -7,6 +7,10 @@ const props = defineProps<{
 }>();
 const emit = defineEmits(['close', 'save']);
 
+const modal = useTemplateRef('modal');
+const openModal = () => modal.value?.showModal();
+const closeModal = () => modal.value?.close();
+
 const { cloned: editableVote } = useCloned(props.vote);
 
 const voteId = computed(() => props.vote.voteId);
@@ -89,10 +93,37 @@ const imageInput = useId();
   <div class="editor-header">
     <p class="text-bold">Abstimmungs-ID bearbeiten: {{ editableVote.voteId }}</p>
     <div class="header-right">
-      <button @click="requestVoteDeletion()">Abstimmung löschen</button>
+      <button
+        class="delete-button"
+        @click="openModal()"
+      >
+        Abstimmung löschen
+      </button>
       <button @click="emit('close')">Schließen</button>
     </div>
   </div>
+  <dialog
+    ref="modal"
+    @click.self="closeModal()"
+  >
+    <div>
+      <p>Abstimmung wirklich löschen?</p>
+      <p><span class="text-bold">Frage:</span> {{ vote.question }}</p>
+      <form
+        class="action-buttons"
+        method="dialog"
+      >
+        <button type="submit">Abbrechen</button>
+        <button
+          class="delete-button"
+          type="submit"
+          @click="requestVoteDeletion()"
+        >
+          Löschen
+        </button>
+      </form>
+    </div>
+  </dialog>
   <label class="question-input">
     <span>Frage:</span>
     <input
@@ -226,5 +257,21 @@ input {
 .save-button {
   margin-block: 1rem;
   padding: 0.5rem;
+}
+
+.delete-button {
+  background-color: coral;
+  border-radius: 0.25rem;
+
+  &:hover {
+    background-color: red;
+  }
+}
+
+.action-buttons {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: right;
 }
 </style>
