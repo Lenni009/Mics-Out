@@ -88,11 +88,13 @@ const imageInput = useId();
 <template>
   <div class="editor-header">
     <p class="text-bold">Abstimmungs-ID bearbeiten: {{ editableVote.voteId }}</p>
-    <button @click="emit('close')">Schließen</button>
-    <button @click="requestVoteDeletion()">Abstimmung löschen</button>
+    <div class="header-right">
+      <button @click="requestVoteDeletion()">Abstimmung löschen</button>
+      <button @click="emit('close')">Schließen</button>
+    </div>
   </div>
-  <label class="input-wrapper">
-    <span>Frage</span>
+  <label class="question-input">
+    <span>Frage:</span>
     <input
       v-model="editableVote.question"
       type="text"
@@ -172,7 +174,14 @@ const imageInput = useId();
     </template>
   </div>
   <button @click="addOption()">Option hinzufügen</button>
-  <button @click="saveEdits()">Speichern</button>
+  <div>
+    <button
+      class="save-button"
+      @click="saveEdits()"
+    >
+      Speichern
+    </button>
+  </div>
 
   <datalist :id="charactersId">
     <option
@@ -197,5 +206,25 @@ const imageInput = useId();
 input {
   field-sizing: content;
   min-width: min(100%, 150px);
+}
+
+.editor-header {
+  display: flex;
+  justify-content: space-between;
+
+  .header-right {
+    display: flex;
+    gap: 0.5rem;
+  }
+}
+
+.question-input {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.save-button {
+  margin-block: 1rem;
+  padding: 0.5rem;
 }
 </style>
