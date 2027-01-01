@@ -1,5 +1,5 @@
 import { integer, primaryKey, sqliteTable, text } from 'drizzle-orm/sqlite-core';
-import { defaultRefreshInterval } from '../variables/polling';
+import { defaultRefreshInterval } from '#shared/variables/polling';
 import { useRuntimeConfig } from 'nuxt/server';
 
 export const votes = sqliteTable('votes', {
