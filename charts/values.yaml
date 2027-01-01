@@ -37,6 +37,7 @@ app:
     dbFileName: 'file:/db/votes.db'
     appSecret: 'PLACEHOLDER'
     apiKey: 'PLACEHOLDER'
+    basicAuthPassword: 'PLACEHOLDER'
   persistence:
     enabled: true
     accessModes:
