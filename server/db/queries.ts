@@ -1,4 +1,4 @@
-import { and, count, desc, eq, or } from 'drizzle-orm';
+import { and, count, desc, eq, isNull, or } from 'drizzle-orm';
 import { ballots, voteOptions, votes } from './schema';
 import { db } from './db';
 
@@ -80,7 +80,7 @@ export async function getAllVoteData() {
     })
     .from(votes)
     .leftJoin(voteOptions, eq(votes.voteId, voteOptions.voteId))
-    .where(and(eq(votes.isDeleted, false), eq(voteOptions.isDeleted, false)));
+    .where(and(eq(votes.isDeleted, false), or(eq(voteOptions.isDeleted, false), isNull(voteOptions.isDeleted))));
   return result;
 }
 
