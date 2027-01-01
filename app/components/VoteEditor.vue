@@ -81,6 +81,8 @@ function saveAndClose() {
 
 const validCharacterImageNames = Object.keys(characterImages);
 const charactersId = useId();
+const textInput = useId();
+const imageInput = useId();
 </script>
 
 <template>
@@ -98,26 +100,40 @@ const charactersId = useId();
   </label>
   <p>Optionen</p>
   <div class="option-table">
+    <div class="text-bold">ID</div>
+    <div
+      :id="textInput"
+      class="text-bold"
+    >
+      Text
+    </div>
+    <div
+      :id="imageInput"
+      class="text-bold"
+    >
+      Bild
+    </div>
+    <div class="text-bold">Aktionen</div>
     <template
       v-for="option in renderOptions"
       :key="option.optionId"
     >
       <span>{{ option.optionId }}</span>
-      <label class="input-wrapper">
-        <span>Text</span>
+      <div>
         <input
           v-model="option.optionText"
+          :aria-labelledby="textInput"
           type="text"
         />
-      </label>
-      <label class="input-wrapper">
-        <span>Bild</span>
+      </div>
+      <div>
         <input
           v-model="option.optionImage"
+          :aria-labelledby="imageInput"
           :list="charactersId"
           type="text"
         />
-      </label>
+      </div>
       <div>
         <button @click="removeOption(option.optionId)">Option löschen</button>
       </div>
@@ -126,26 +142,30 @@ const charactersId = useId();
 
   <p>Neue Optionen</p>
   <div class="option-table">
+    <div class="text-bold">ID</div>
+    <div class="text-bold">Text</div>
+    <div class="text-bold">Bild</div>
+    <div class="text-bold">Aktionen</div>
     <template
       v-for="option in addedOptions"
       :key="option.optionId"
     >
       <span>{{ option.optionId }}</span>
-      <label class="input-wrapper">
-        <span>Text</span>
+      <div>
         <input
           v-model="option.optionText"
+          :aria-labelledby="textInput"
           type="text"
         />
-      </label>
-      <label class="input-wrapper">
-        <span>Bild</span>
+      </div>
+      <div>
         <input
           v-model="option.optionImage"
+          :aria-labelledby="imageInput"
           :list="charactersId"
           type="text"
         />
-      </label>
+      </div>
       <div>
         <button @click="removeNewOption(option.optionId)">Option löschen</button>
       </div>
@@ -174,13 +194,8 @@ const charactersId = useId();
   }
 }
 
-.input-wrapper {
-  display: flex;
-  gap: 0.5rem;
-
-  input {
-    field-sizing: content;
-    min-width: min(100%, 150px);
-  }
+input {
+  field-sizing: content;
+  min-width: min(100%, 150px);
 }
 </style>
