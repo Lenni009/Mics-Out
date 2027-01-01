@@ -15,7 +15,17 @@ const renderOptions = computed(() =>
   editableVote.value.options.filter((item) => !removedOptions.value.includes(item.optionId)),
 );
 
-const addedOptions = ref<{ optionId: string; optionText: string; optionImage: string | null }[]>([]);
+const addedOptions = ref<VoteOption[]>([]);
+
+const newOptionId = ref(1);
+
+const replaceEmptyImageWithNull = ({ optionImage, ...option }: VoteOption) => ({
+  optionImage: optionImage || null,
+  ...option,
+});
+
+const replaceEmptyImagesWithNull = (options: VoteOption[]) =>
+  options.map((option) => replaceEmptyImageWithNull(option));
 
 async function saveEdits() {
   const requests: Promise<unknown>[] = [];
@@ -23,17 +33,23 @@ async function saveEdits() {
   const newQuestion = editableVote.value.question;
   if (props.vote.question !== newQuestion) requests.push(updateVote(voteId.value, newQuestion));
 
-  const changedOptions = editableVote.value.options.filter(({ optionId, optionImage, optionText }) => {
-    const originalOption = props.vote.options.find((item) => item.optionId === optionId);
-    return originalOption?.optionImage !== optionImage || originalOption.optionText !== optionText;
-  });
+  const changedOptions = replaceEmptyImagesWithNull(editableVote.value.options).filter(
+    ({ optionId, optionImage, optionText }) => {
+      const originalOption = props.vote.options.find((item) => item.optionId === optionId);
+      return originalOption?.optionImage !== optionImage || originalOption.optionText !== optionText;
+    },
+  );
 
   if (changedOptions.length) requests.push(updateVoteOptions(changedOptions));
   if (removedOptions.value.length) requests.push(deleteVoteOptions(removedOptions.value));
-  if (addedOptions.value.length) requests.push(createVoteOptions(voteId.value, addedOptions.value));
+  const transformedAddedOptions = replaceEmptyImagesWithNull(addedOptions.value).map(({ optionText, optionImage }) => ({
+    optionText,
+    optionImage,
+  }));
+  if (addedOptions.value.length) requests.push(createVoteOptions(voteId.value, transformedAddedOptions));
 
   await Promise.all(requests);
-  emit('save');
+  saveAndClose();
 }
 
 function removeOption(optionId: number) {
@@ -42,18 +58,22 @@ function removeOption(optionId: number) {
 
 function addOption() {
   addedOptions.value.push({
-    optionId: useId(),
+    optionId: newOptionId.value++,
     optionText: '',
     optionImage: null,
   });
 }
 
-function removeNewOption(optionIdToRemove: string) {
+function removeNewOption(optionIdToRemove: number) {
   addedOptions.value = addedOptions.value.filter(({ optionId }) => optionId !== optionIdToRemove);
 }
 
 async function requestVoteDeletion() {
   await deleteVote(voteId.value);
+  saveAndClose();
+}
+
+function saveAndClose() {
   emit('save');
   emit('close');
 }
@@ -61,11 +81,11 @@ async function requestVoteDeletion() {
 
 <template>
   <div class="editor-header">
-    <p class="text-bold">ID Bearbeiten: {{ editableVote.voteId }}</p>
+    <p class="text-bold">Abstimmungs-ID bearbeiten: {{ editableVote.voteId }}</p>
     <button @click="emit('close')">Schließen</button>
     <button @click="requestVoteDeletion()">Abstimmung löschen</button>
   </div>
-  <label>
+  <label class="input-wrapper">
     <span>Frage</span>
     <input
       v-model="editableVote.question"
@@ -73,50 +93,80 @@ async function requestVoteDeletion() {
     />
   </label>
   <p>Optionen</p>
-  <div
-    v-for="option in renderOptions"
-    :key="option.optionId"
-  >
-    <span>{{ option.optionId }}</span>
-    <label>
-      <span>Text</span>
-      <input
-        v-model="option.optionText"
-        type="text"
-      />
-    </label>
-    <label>
-      <span>Bild</span>
-      <input
-        v-model="option.optionImage"
-        type="text"
-      />
-    </label>
-    <button @click="removeOption(option.optionId)">Option löschen</button>
+  <div class="option-table">
+    <template
+      v-for="option in renderOptions"
+      :key="option.optionId"
+    >
+      <span>{{ option.optionId }}</span>
+      <label class="input-wrapper">
+        <span>Text</span>
+        <input
+          v-model="option.optionText"
+          type="text"
+        />
+      </label>
+      <label class="input-wrapper">
+        <span>Bild</span>
+        <input
+          v-model="option.optionImage"
+          type="text"
+        />
+      </label>
+      <div>
+        <button @click="removeOption(option.optionId)">Option löschen</button>
+      </div>
+    </template>
   </div>
 
   <p>Neue Optionen</p>
-  <div
-    v-for="option in addedOptions"
-    :key="option.optionId"
-  >
-    <span>{{ option.optionId }}</span>
-    <label>
-      <span>Text</span>
-      <input
-        v-model="option.optionText"
-        type="text"
-      />
-    </label>
-    <label>
-      <span>Bild</span>
-      <input
-        v-model="option.optionImage"
-        type="text"
-      />
-    </label>
-    <button @click="removeNewOption(option.optionId)">Option löschen</button>
+  <div class="option-table">
+    <template
+      v-for="option in addedOptions"
+      :key="option.optionId"
+    >
+      <span>{{ option.optionId }}</span>
+      <label class="input-wrapper">
+        <span>Text</span>
+        <input
+          v-model="option.optionText"
+          type="text"
+        />
+      </label>
+      <label class="input-wrapper">
+        <span>Bild</span>
+        <input
+          v-model="option.optionImage"
+          type="text"
+        />
+      </label>
+      <div>
+        <button @click="removeNewOption(option.optionId)">Option löschen</button>
+      </div>
+    </template>
   </div>
   <button @click="addOption()">Option hinzufügen</button>
   <button @click="saveEdits()">Speichern</button>
 </template>
+
+<style scoped>
+.option-table {
+  display: grid;
+  grid-template-columns: min-content 1fr 1fr max-content;
+
+  & > * {
+    padding: 0.25rem 0.5rem;
+    border-block-end: 1px solid var(--dark-color);
+  }
+}
+
+.input-wrapper {
+  display: flex;
+  gap: 0.5rem;
+
+  input {
+    field-sizing: content;
+    min-width: min(100%, 150px);
+  }
+}
+</style>
