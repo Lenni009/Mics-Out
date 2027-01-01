@@ -1,4 +1,6 @@
 import { integer, primaryKey, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+import { defaultRefreshInterval } from '../variables/polling';
+import { useRuntimeConfig } from 'nuxt/server';
 
 export const votes = sqliteTable('votes', {
   voteId: integer().primaryKey({ autoIncrement: true }),
@@ -33,3 +35,10 @@ export const ballots = sqliteTable(
   },
   (t) => [primaryKey({ columns: [t.userId, t.voteId] })],
 );
+
+export const config = sqliteTable('config', {
+  id: integer().primaryKey({ autoIncrement: true }),
+  pollingInterval: integer().notNull().default(defaultRefreshInterval),
+  apiKey: text().notNull().default(useRuntimeConfig().apiKey),
+  adminPassword: text().notNull().default(useRuntimeConfig().basicAuthPassword),
+});
