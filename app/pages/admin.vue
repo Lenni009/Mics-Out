@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { getAllVoteData, updateVoteStatus } from '~/utils/api';
+import { characterImages } from '~/variables/characters';
 
 const { data: votes, refresh } = await getAllVoteData();
 
@@ -141,7 +142,19 @@ function toggleOptions(voteId: number) {
                   >
                     <td>{{ option.optionId }}</td>
                     <td>{{ option.optionText }}</td>
-                    <td>{{ option.optionImage }}</td>
+                    <td>
+                      <template v-if="option.optionImage">
+                        <span v-if="option.optionImage in characterImages">
+                          {{ option.optionImage }}
+                        </span>
+                        <img
+                          v-else
+                          :src="option.optionImage"
+                          alt="Bild für diese Option"
+                          width="100"
+                        />
+                      </template>
+                    </td>
                   </tr>
                 </tbody>
               </table>
