@@ -70,7 +70,7 @@ function toggleOptions(voteId: number) {
           <th>Frage</th>
           <th>Status</th>
           <th>Status ändern</th>
-          <th>Optionen</th>
+          <th>Aktionen</th>
         </tr>
       </thead>
 
