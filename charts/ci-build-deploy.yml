@@ -19,6 +19,7 @@ build-image:
       --build-arg "PROJECT_DRIZZLE_URL_PROD=$PROJECT_DRIZZLE_URL_PROD" \
       --build-arg "PROJECT_URL_PROD=$PROJECT_URL_PROD" \
       --build-arg "NUXT_BASIC_AUTH_PASSWORD=$NUXT_BASIC_AUTH_PASSWORD" \
+      --build-arg "NUXT_API_KEY=$NUXT_API_KEY" \
       -t $IMAGE_TAG \
       -f $DOCKERFILE \
       --target $BUILD_TARGET \
