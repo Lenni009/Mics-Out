@@ -151,6 +151,8 @@ function toggleOptions(voteId: number) {
       </tbody>
     </table>
 
+    <VoteCreator @save="refresh()" />
+
     <VoteEditor
       v-if="editVote && activeVoteId !== editVote.voteId"
       :vote="editVote"
