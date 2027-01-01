@@ -18,8 +18,8 @@ async function addVote() {
     <label class="input-wrapper">
       <span>Frage:</span>
       <input
-        type="text"
         v-model="newQuestion"
+        type="text"
       />
     </label>
     <button
