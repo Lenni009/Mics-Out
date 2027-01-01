@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { defaultRefreshInterval } from '#shared/variables/polling';
 import { getVoteData } from '~/utils/api';
 
 const { data, refresh } = await getVoteData();
 
+const { defaultRefreshInterval } = useRuntimeConfig();
 const refreshInterval = computed(() => data.value?.interval ?? defaultRefreshInterval);
 useTimeoutPoll(refresh, refreshInterval);
 </script>

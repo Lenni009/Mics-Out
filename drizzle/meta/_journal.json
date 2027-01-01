@@ -43,6 +43,13 @@
       "when": 1798834732361,
       "tag": "0005_complete_shatterstar",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1798835961357,
+      "tag": "0006_panoramic_zaran",
+      "breakpoints": true
     }
   ]
 }
