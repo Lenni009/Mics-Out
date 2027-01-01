@@ -1,4 +1,4 @@
-import { getCurrentVote, getVoteDetails, getVoteResult } from '../db/queries';
+import { getConfig, getCurrentVote, getVoteDetails, getVoteResult } from '../db/queries';
 import { defineCachedFunction } from 'nitro/cache';
 
 export const cachedCurrentVote = defineCachedFunction(async () => await getCurrentVote(), {
@@ -16,4 +16,9 @@ export const cachedVoteResult = defineCachedFunction(async (voteId: number) => a
   maxAge: 3,
   name: 'voteResult',
   getKey: (voteId) => voteId.toString(),
+});
+
+export const cachedConfig = defineCachedFunction(async () => await getConfig(), {
+  maxAge: 6,
+  name: 'config',
 });

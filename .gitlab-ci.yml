@@ -85,6 +85,7 @@ test-build:
   stage: test
   variables:
     NUXT_BASIC_AUTH_PASSWORD: 'fake_test_password'
+    NUXT_API_KEY: 'fake_test_api_key'
   script:
     - npm ci
     - npm run build

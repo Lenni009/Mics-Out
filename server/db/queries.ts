@@ -1,5 +1,5 @@
 import { and, count, desc, eq, isNull, or } from 'drizzle-orm';
-import { ballots, voteOptions, votes } from './schema';
+import { ballots, config, voteOptions, votes } from './schema';
 import { db } from './db';
 
 // true: user can vote / false: user cannot vote
@@ -87,4 +87,9 @@ export async function getAllVoteData() {
 export async function getVotesWithBallots() {
   const result = await db.select({ voteId: ballots.voteId }).from(ballots).groupBy(ballots.voteId);
   return result;
+}
+
+export async function getConfig() {
+  const result = await db.select().from(config);
+  return result.at(0);
 }
