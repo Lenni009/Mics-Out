@@ -1,6 +1,18 @@
+import { ballots, users, voteOptions, votes } from './schema';
 import { db } from './db';
-import { users } from './schema';
 
 export async function addUser(userId: string) {
   await db.insert(users).values({ userId }).onConflictDoNothing();
+}
+
+export async function addBallot(userId: string, voteId: number, vote: number) {
+  await db.insert(ballots).values({ userId, voteId, vote }).onConflictDoNothing();
+}
+
+export async function addVote(question: string) {
+  await db.insert(votes).values({ question });
+}
+
+export async function addVoteOption(voteId: number, option: { optionText: string; optionImage: string | null }) {
+  await db.insert(voteOptions).values({ voteId, ...option });
 }

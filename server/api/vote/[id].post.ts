@@ -1,8 +1,7 @@
+import { addBallot, addUser } from '../../db/inserts';
 import { defineHandler, getRouterParams, getSession, readValidatedBody } from 'nuxt/server';
 import { getUserVoteStatus, getVoteOpenStatus } from '#server/db/queries';
 import { idSchema, voteOptionSchema } from '#server/schemas/voteId';
-import { addUser } from '../../db/inserts';
-import { addVote } from '../../db/updates';
 import { errors } from '#server/variables/errors';
 
 export default defineHandler(async (event) => {
@@ -23,5 +22,5 @@ export default defineHandler(async (event) => {
 
   if (!canUserVote || !isVoteOpen) throw errors.forbidden;
 
-  await addVote(userId, voteId, voteOption);
+  await addBallot(userId, voteId, voteOption);
 });

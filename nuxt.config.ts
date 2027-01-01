@@ -1,4 +1,4 @@
-import { apiKeySchema } from './server/schemas/apiKey.ts';
+import { nonemptyStringSchema } from './shared/schemas/nonemptyString.ts';
 import { z } from 'zod';
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
@@ -74,10 +74,11 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
-    apiKey: apiKeySchema,
+    apiKey: nonemptyStringSchema,
+    basicAuthPassword: nonemptyStringSchema,
     db: {
       fileName: z.url(),
-      migrationsFolder: z.string().nonempty(),
+      migrationsFolder: nonemptyStringSchema,
     },
   },
 });

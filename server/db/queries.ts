@@ -1,4 +1,4 @@
-import { and, count, desc, eq, or } from 'drizzle-orm';
+import { and, count, desc, eq, isNull, or } from 'drizzle-orm';
 import { ballots, voteOptions, votes } from './schema';
 import { db } from './db';
 
@@ -16,7 +16,7 @@ export async function getVoteOpenStatus(voteId: number) {
   const result = await db
     .select()
     .from(votes)
-    .where(and(eq(votes.voteId, voteId), eq(votes.isOpen, true)));
+    .where(and(eq(votes.voteId, voteId), eq(votes.isOpen, true), eq(votes.isDeleted, false)));
   return Boolean(result.length);
 }
 
@@ -24,7 +24,7 @@ export async function getCurrentVote() {
   const result = await db
     .select({ voteId: votes.voteId, showResult: votes.showResult })
     .from(votes)
-    .where(or(eq(votes.isOpen, true), eq(votes.showResult, true)))
+    .where(and(or(eq(votes.isOpen, true), eq(votes.showResult, true)), eq(votes.isDeleted, false)))
     .orderBy(desc(votes.voteId))
     .limit(1);
   return result.at(0);
@@ -43,7 +43,7 @@ export async function getVoteDetails(voteId: number) {
     })
     .from(votes)
     .leftJoin(voteOptions, eq(votes.voteId, voteOptions.voteId))
-    .where(eq(votes.voteId, voteId));
+    .where(and(eq(votes.voteId, voteId), eq(votes.isDeleted, false), eq(voteOptions.isDeleted, false)));
   return result;
 }
 
@@ -62,7 +62,29 @@ export async function getVoteResult(voteId: number) {
     .from(votes)
     .leftJoin(voteOptions, eq(votes.voteId, voteOptions.voteId))
     .leftJoin(ballots, eq(voteOptions.optionId, ballots.vote))
-    .where(eq(votes.voteId, voteId))
+    .where(and(eq(votes.voteId, voteId), eq(votes.isDeleted, false), eq(voteOptions.isDeleted, false)))
     .groupBy(votes.question, voteOptions.optionId, voteOptions.optionText, voteOptions.optionImage);
+  return result;
+}
+
+export async function getAllVoteData() {
+  const result = await db
+    .select({
+      voteId: votes.voteId,
+      isOpen: votes.isOpen,
+      showResult: votes.showResult,
+      question: votes.question,
+      optionId: voteOptions.optionId,
+      optionText: voteOptions.optionText,
+      optionImage: voteOptions.optionImage,
+    })
+    .from(votes)
+    .leftJoin(voteOptions, eq(votes.voteId, voteOptions.voteId))
+    .where(and(eq(votes.isDeleted, false), or(eq(voteOptions.isDeleted, false), isNull(voteOptions.isDeleted))));
+  return result;
+}
+
+export async function getVotesWithBallots() {
+  const result = await db.select({ voteId: ballots.voteId }).from(ballots).groupBy(ballots.voteId);
   return result;
 }

@@ -1,12 +1,13 @@
+import { nonemptyStringSchema } from './nonemptyString';
 import { z } from 'zod';
 
 export const voteOptionSchema = z.object({
   optionId: z.int().positive(),
-  optionText: z.string(),
-  optionImage: z.string().nullable(),
+  optionText: nonemptyStringSchema,
+  optionImage: nonemptyStringSchema.nullable(),
 });
 
 export const voteDetailsSchema = z.object({
-  question: z.string(),
+  question: nonemptyStringSchema,
   options: voteOptionSchema.array(),
 });

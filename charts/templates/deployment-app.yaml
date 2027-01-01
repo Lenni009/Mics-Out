@@ -41,6 +41,8 @@ spec:
               value: {{ .Values.app.env.appSecret }}
             - name: NUXT_API_KEY
               value: {{ .Values.app.env.apiKey }}
+            - name: NUXT_BASIC_AUTH_PASSWORD
+              value: {{ .Values.app.env.basicAuthPassword }}
 
           imagePullPolicy: {{ .Values.app.image.pullPolicy }}
           ports:

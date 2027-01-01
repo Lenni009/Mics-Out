@@ -29,6 +29,13 @@
       "when": 1798216235820,
       "tag": "0003_hesitant_goblin_queen",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1798589123252,
+      "tag": "0004_rare_enchantress",
+      "breakpoints": true
     }
   ]
 }
