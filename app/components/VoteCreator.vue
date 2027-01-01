@@ -14,7 +14,7 @@ async function addVote() {
 </script>
 
 <template>
-  <div class="vote-creator">
+  <form class="vote-creator">
     <label class="input-wrapper">
       <span>Frage:</span>
       <input
@@ -23,12 +23,13 @@ async function addVote() {
       />
     </label>
     <button
-      @click="addVote"
       :disabled="!newQuestion"
+      type="submit"
+      @click.prevent="addVote()"
     >
       Neue Abstimmung erstellen
     </button>
-  </div>
+  </form>
 </template>
 
 <style scoped>
