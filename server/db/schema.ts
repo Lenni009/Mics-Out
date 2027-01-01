@@ -37,7 +37,7 @@ export const ballots = sqliteTable(
 
 export const config = sqliteTable('config', {
   id: integer().primaryKey({ autoIncrement: true }),
-  pollingInterval: integer().notNull().default(useRuntimeConfig().defaultRefreshInterval),
-  apiKey: text().notNull().default(useRuntimeConfig().apiKey),
-  adminPassword: text().notNull().default(useRuntimeConfig().basicAuthPassword),
+  pollingInterval: integer().unique().notNull().default(useRuntimeConfig().defaultRefreshInterval),
+  apiKey: text().notNull().unique().default(useRuntimeConfig().apiKey),
+  adminPassword: text().notNull().unique().default(useRuntimeConfig().basicAuthPassword),
 });
