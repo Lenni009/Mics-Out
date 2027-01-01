@@ -3,18 +3,21 @@
 import { defineHandler, getValidatedQuery, useRuntimeConfig } from 'nuxt/server';
 import { getCurrentVote, getVoteResult } from '../../db/queries';
 import { apiKeyQueryParamSchema } from '../../schemas/apiKey';
+import { cachedConfig } from '#server/utils/cache';
 import { errors } from '../../variables/errors';
 
 export default defineHandler(async (event) => {
-  const config = useRuntimeConfig();
-  const expectedApiKey = config.apiKey;
+  const [{ key: apiKey }, config] = await Promise.all([
+    getValidatedQuery(event, apiKeyQueryParamSchema),
+    cachedConfig(),
+  ]);
 
-  const { key: apiKey } = await getValidatedQuery(event, apiKeyQueryParamSchema);
+  const expectedApiKey = config?.apiKey ?? useRuntimeConfig().apiKey;
 
   if (apiKey !== expectedApiKey) throw errors.unauthorized;
 
   const currentVote = await getCurrentVote();
-  if (!currentVote) throw errors.notFound;
+  if (!currentVote) return [];
 
   const voteId = currentVote.voteId;
 
