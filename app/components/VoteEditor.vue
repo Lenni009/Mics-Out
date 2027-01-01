@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { createVoteOptions, deleteVote, deleteVoteOptions, updateVote, updateVoteOptions } from '~/utils/api';
+import { characterImages } from '~/variables/characters';
 
 const props = defineProps<{
   vote: Vote;
@@ -77,6 +78,9 @@ function saveAndClose() {
   emit('save');
   emit('close');
 }
+
+const validCharacterImageNames = Object.keys(characterImages);
+const charactersId = useId();
 </script>
 
 <template>
@@ -110,6 +114,7 @@ function saveAndClose() {
         <span>Bild</span>
         <input
           v-model="option.optionImage"
+          :list="charactersId"
           type="text"
         />
       </label>
@@ -137,6 +142,7 @@ function saveAndClose() {
         <span>Bild</span>
         <input
           v-model="option.optionImage"
+          :list="charactersId"
           type="text"
         />
       </label>
@@ -147,6 +153,14 @@ function saveAndClose() {
   </div>
   <button @click="addOption()">Option hinzufügen</button>
   <button @click="saveEdits()">Speichern</button>
+
+  <datalist :id="charactersId">
+    <option
+      v-for="name in validCharacterImageNames"
+      :key="name"
+      :value="name"
+    ></option>
+  </datalist>
 </template>
 
 <style scoped>
