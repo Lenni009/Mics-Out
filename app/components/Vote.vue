@@ -9,12 +9,16 @@ const { data: voteData } = await getSpecificVoteData(props.voteId);
 
 const voteOption = ref<number>();
 
-const isVoteButtonClickable = computed(() => voteOption.value !== undefined);
+const isLoading = ref(false);
+
+const isVoteButtonClickable = computed(() => voteOption.value !== undefined && !isLoading.value);
 
 async function vote() {
   if (voteOption.value === undefined) return;
+  isLoading.value = true;
   await submitVote(props.voteId, voteOption.value);
   emit('vote');
+  isLoading.value = false;
 }
 
 const isProperCharacterName = (name: string): name is keyof typeof characterImages => name in characterImages;
@@ -63,6 +67,10 @@ const getImageFromName = (name: string) => (isProperCharacterName(name) ? charac
       class="action-btn base-btn submit-btn"
       @click="vote()"
     >
+      <Icon
+        v-if="isLoading"
+        name="line-md:loading-loop"
+      />
       Abschicken
     </button>
   </template>
