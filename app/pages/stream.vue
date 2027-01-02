@@ -5,7 +5,10 @@
         <h2 class="m-0 text-center">Livestream</h2>
       </PostIt>
       <PostIt class="full-width">
-        <div class="stream-container">
+        <div
+          class="stream-container"
+          hydrate-never
+        >
           <div class="stream">
             <YouTubeEmbed src="https://www.youtube.com/embed/erg2bCBXs-4" />
           </div>

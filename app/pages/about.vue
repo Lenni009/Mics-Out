@@ -1,6 +1,9 @@
 <template>
   <CorkBackground>
-    <main class="container about-wrapper">
+    <main
+      class="container about-wrapper"
+      hydrate-never
+    >
       <PostIt>
         <h2 class="m-0">Über uns</h2>
       </PostIt>
