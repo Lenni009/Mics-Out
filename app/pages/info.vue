@@ -1,6 +1,9 @@
 <template>
   <CorkBackground>
-    <main class="container info-wrapper">
+    <main
+      class="container info-wrapper"
+      hydrate-never
+    >
       <PostIt>
         <h2 class="m-0">Event Infos</h2>
       </PostIt>

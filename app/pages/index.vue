@@ -1,5 +1,5 @@
 <template>
-  <main>
+  <main hydrate-never>
     <section class="initial">
       <PageHero />
       <EventDetails />
@@ -8,7 +8,7 @@
     <Socials />
     <Partners />
   </main>
-  <hr />
+  <hr hydrate-never />
 </template>
 
 <style scoped>

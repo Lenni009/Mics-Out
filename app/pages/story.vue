@@ -8,7 +8,7 @@ import logoUrl from '../assets/Logo.svg?no-inline';
       <PostIt>
         <h2 class="m-0">Die Story</h2>
       </PostIt>
-      <div>
+      <div hydrate-never>
         <PostIt>
           <div class="story-card-wrapper">
             <img

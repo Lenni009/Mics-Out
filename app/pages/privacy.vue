@@ -5,7 +5,10 @@ definePageMeta({
 </script>
 
 <template>
-  <main class="container legal">
+  <main
+    class="container legal"
+    hydrate-never
+  >
     <h2>Datenschutzerklärung</h2>
 
     <section>
