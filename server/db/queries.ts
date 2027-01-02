@@ -93,3 +93,22 @@ export async function getConfig() {
   const result = await db.select().from(config);
   return result.at(0);
 }
+
+export async function getVoteForOption(optionId: number) {
+  const result = await db
+    .select({
+      voteId: votes.voteId,
+      isOpen: votes.isOpen,
+      showResult: votes.showResult,
+      isDeleted: votes.isDeleted,
+    })
+    .from(votes)
+    .leftJoin(voteOptions, eq(voteOptions.voteId, votes.voteId))
+    .where(eq(voteOptions.optionId, optionId));
+  return result.at(0);
+}
+
+export async function getVote(voteId: number) {
+  const result = await db.select().from(votes).where(eq(votes.voteId, voteId));
+  return result.at(0);
+}
